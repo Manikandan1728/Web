@@ -1,6 +1,6 @@
-# Classic Fogg Equipments (Durga Filter) — Website
+# Classic Fogg & Aircool Systems — Website
 
-Static Next.js (App Router, TypeScript, Tailwind CSS) website for **Classic Fogg Equipments (Durga Filter)** in Coimbatore, Tamil Nadu — showcasing **HUMIFOGG Systems** and **Classic RO / Water Guard RO** plants.
+Static Next.js (App Router, TypeScript, Tailwind CSS) website for **Classic Fogg & Aircool Systems** in Peelamedu, Coimbatore, Tamil Nadu (GSTIN: `33AQWPV9176A1Z7`) — showcasing **HUMIFOGG Systems** and **Classic RO / Water Guard RO** plants.
 
 ## Local Development
 
@@ -19,40 +19,31 @@ npm run lint
 npm run build
 ```
 
-To preview the static `out/` export locally over HTTP:
+Preview the exported `out/` site locally over HTTP:
 
 ```bash
 npx serve out
 ```
 
-`npm run build` runs:
-1. `prebuild`: `scripts/build-image-manifest.mjs` and `scripts/check-placeholders.mjs`.
-2. `next build`: compiles the static export into `out/`.
-3. `postbuild`: `scripts/postbuild-export.mjs` flattens segment paths and verifies zero `{{TODO` or `TODO:` strings appear in `out/**/*.html`.
-
 ## Routes
 
-- `/` — Home (overview, key savings, mill video, comparison, departments, 5 FAQs, CTA)
+- `/` — Home
 - `/humidification/` — Direct Humidification, Plant Modification, Nozzles & Pumps, Automation, Savings Estimator
-- `/ro-plants/` — Classic RO / Water Guard RO (10–2,000 L/h), specifications, RO vs UV comparison
+- `/ro-plants/` — Classic RO / Water Guard RO (10–2,000 L/h), photo gallery, specifications, RO vs UV table
 - `/gallery/` — Filterable photo & video showcase with lightbox
-- `/contact/` — Enquiry form (Web3Forms + WhatsApp/Email fallback), contact cards, hours, map
+- `/contact/` — Enquiry form (Web3Forms + WhatsApp/Email fallback), GSTIN business card, hours, map
 - `/legal/` — Terms & Conditions, Privacy Policy, Disclaimer, Warranty & Service Policy
 
-## Adding Nozzle or Hero Photos (`public/images/real/`)
+## Adding Photos or Videos Automatically
 
-- **Fog nozzles (automatic):** Place `.webp` files named `nozzle-*.webp` (e.g., `nozzle-01.webp`, `nozzle-02.webp`, `nozzle-03.webp`) inside `public/images/real/` and run `npm run build`.
-  - Gallery automatically shows them under the **Nozzles** filter (`Fog nozzle`).
-  - `/humidification/#nozzles-and-pumps` displays them alongside `pump-01.webp`.
-  - Home displays the Nozzle Showcase automatically once at least 3 `nozzle-*.webp` files are present.
-- **Hero photo (optional):** Add `public/images/real/hero-mill.webp`.
+- Place verified `.webp` files in `public/images/real/`:
+  - `ro-plant-*.webp` automatically appear in the Home & RO Plants showcase galleries and Gallery (**RO Plants** filter).
+  - `nozzle-*.webp` automatically appear in Gallery (**Nozzles** filter), `/humidification/#nozzles-and-pumps`, and Home's Nozzle Showcase once at least 3 files exist.
+- Place `.mp4` videos (with optional matching `-poster.webp`) in `public/videos/` — they automatically populate the Home video switcher and Gallery.
+- Run `npm run build` after adding files to refresh `src/data/image-manifest.json`.
 
-## Configuration & Environment
+## Configuration & Deployment
 
-- Business details, phones, emails, hours, and `{{TODO}}` owner placeholders live in `src/config/site.ts` (unconfirmed placeholders are hidden automatically).
-- Content data files live in `src/data/` (`humidification.ts`, `ro-plants.ts`, `gallery.ts`, `faq.ts`, `navigation.ts`).
-- Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_WEB3FORMS_KEY` and `NEXT_PUBLIC_SITE_URL` before building for deployment.
-
-## Deployment
-
-Upload the contents of `out/` to Hostinger / cPanel `public_html/`, or connect the repository to Netlify (`npm run build`, publish `out`) or Vercel.
+- Business details, GSTIN, phones, emails, hours, and `{{TODO}}` owner placeholders live in `src/config/site.ts`.
+- Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_WEB3FORMS_KEY` and `NEXT_PUBLIC_SITE_URL`.
+- Upload `out/` to Netlify, Vercel, or Hostinger / cPanel `public_html/`.

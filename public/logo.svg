@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 76" role="img" aria-label="Classic Fogg Equipments (Durga Filter) Logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 58" role="img" aria-label="Classic Fogg &amp; Aircool Systems Logo">
   <defs>
     <linearGradient id="tealDroplet" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0F766E" />
@@ -6,7 +6,7 @@
     </linearGradient>
   </defs>
   <!-- Water droplet + mist icon -->
-  <g transform="translate(4, 12)">
+  <g transform="translate(4, 6)">
     <path
       d="M20 2C20 2 6 18.5 6 29.5C6 37.5 12.3 44 20 44C27.7 44 34 37.5 34 29.5C34 18.5 20 2 20 2Z"
       fill="url(#tealDroplet)"
@@ -25,7 +25,7 @@
   <!-- Wordmark + compact left-aligned lockup -->
   <text
     x="54"
-    y="31"
+    y="29"
     font-family="Poppins, Inter, Arial, sans-serif"
     font-weight="700"
     font-size="24"
@@ -36,23 +36,13 @@
   </text>
   <text
     x="55"
-    y="49"
+    y="47"
     font-family="Inter, Arial, sans-serif"
     font-weight="600"
-    font-size="12.5"
-    letter-spacing="3.2"
+    font-size="11.5"
+    letter-spacing="1.8"
     fill="#0F172A"
   >
-    EQUIPMENTS
-  </text>
-  <text
-    x="55"
-    y="65"
-    font-family="Inter, Arial, sans-serif"
-    font-weight="500"
-    font-size="11.5"
-    fill="#475569"
-  >
-    (Durga Filter)
+    &amp; AIRCOOL SYSTEMS
   </text>
 </svg>

@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${siteConfig.companyName} (${siteConfig.secondaryName})`,
+    name: siteConfig.companyName,
     short_name: "Classic Fogg",
     description: siteConfig.positioningLine,
     start_url: "/",

@@ -19,8 +19,8 @@ export default function GlobalError({
             Something went wrong
           </h1>
           <p className="mt-3 text-base text-body">
-            Please refresh the page or return to the Classic Fogg Equipments
-            home page.
+            Please refresh the page or return to the Classic Fogg &amp; Aircool
+            Systems home page.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <button

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Check, CheckCircle2, Droplets, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { getImageAsset } from "@/data/images";
+import { getRealRoPhotos } from "@/data/images";
 import {
   roBenefitChips,
   roCapacityChips,
@@ -14,7 +14,7 @@ import { buildProductJsonLd, createPageMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
-import { SafeImage } from "@/components/SafeImage";
+import { RoShowcaseGallery } from "@/components/RoShowcaseGallery";
 
 export const metadata = createPageMetadata({
   title: "Classic RO Water Purifiers (10 to 2,000 L/h)",
@@ -25,11 +25,7 @@ export const metadata = createPageMetadata({
 });
 
 export default function RoPlantsPage() {
-  const realRoPhotos = [
-    getImageAsset("ro-plant-01"),
-    getImageAsset("ro-plant-02"),
-    getImageAsset("ro-plant-03"),
-  ].filter((asset) => Boolean(asset.src));
+  const realRoPhotos = getRealRoPhotos();
 
   return (
     <>
@@ -44,7 +40,7 @@ export default function RoPlantsPage() {
         })}
       />
 
-      {/* Hero (2-line intro) */}
+      {/* Hero with Classic RO Gallery */}
       <section className="border-b border-border bg-mist py-14 lg:py-20">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ name: "RO Plants", href: "/ro-plants/" }]} />
@@ -60,7 +56,7 @@ export default function RoPlantsPage() {
           </p>
 
           {/* 6 Short Benefit Chips */}
-          <ul className="mt-7 flex flex-wrap gap-2.5">
+          <ul className="mt-6 flex flex-wrap gap-2.5">
             {roBenefitChips.map((chip) => (
               <li
                 key={chip}
@@ -75,6 +71,13 @@ export default function RoPlantsPage() {
               </li>
             ))}
           </ul>
+
+          {/* Hero-Style RO Photo Gallery (1 large + 2 thumbnails desktop, swipeable mobile, click lightbox) */}
+          {realRoPhotos.length > 0 && (
+            <div className="mt-10">
+              <RoShowcaseGallery photos={realRoPhotos} priorityHero />
+            </div>
+          )}
         </div>
       </section>
 
@@ -110,7 +113,7 @@ export default function RoPlantsPage() {
                   href={`/contact/?interest=RO+Plant&message=${encodeURIComponent(
                     `Please share pricing for ${model.label} (${model.capacity}).`
                   )}`}
-                  className="mt-5 inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-primary px-3 text-xs font-semibold text-surface transition hover:bg-primary-hover"
+                  className="mt-5 inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-primary px-3 text-xs font-semibold text-surface transition hover:bg-primary-hover active:scale-[0.98]"
                 >
                   <span>Request price</span>
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
@@ -121,41 +124,8 @@ export default function RoPlantsPage() {
         </div>
       </section>
 
-      {/* 3 Real RO Photos */}
-      {realRoPhotos.length > 0 && (
-        <section className="border-y border-border bg-subtle py-16 lg:py-20">
-          <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-            <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-              Installations
-            </p>
-            <h2 className="mt-2 text-2xl font-bold text-ink sm:text-3xl">
-              Classic RO Systems
-            </h2>
-
-            <div className="mt-8 grid gap-6 md:grid-cols-3">
-              {realRoPhotos.map((asset) => (
-                <figure key={asset.src} className="card-elevated overflow-hidden">
-                  <div className="relative aspect-[4/3] w-full bg-surface">
-                    <SafeImage
-                      src={asset.src}
-                      alt="Classic RO plant installation"
-                      width={asset.width}
-                      height={asset.height}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <figcaption className="p-4 text-sm font-semibold text-ink">
-                    Classic RO plant installation
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* Spec Table */}
-      <section className="bg-surface py-16 lg:py-20">
+      <section className="border-y border-border bg-subtle py-16 lg:py-20">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-semibold uppercase tracking-wider text-primary">
             Technical Data
@@ -193,7 +163,7 @@ export default function RoPlantsPage() {
       </section>
 
       {/* Compact RO vs UV Table */}
-      <section className="border-t border-border bg-subtle py-16 lg:py-20">
+      <section className="bg-surface py-16 lg:py-20">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-semibold uppercase tracking-wider text-primary">
             Purification Comparison

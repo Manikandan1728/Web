@@ -71,7 +71,7 @@ export function GalleryClient() {
       }
       if (e.key === "Tab" && modalRef.current) {
         const focusables = modalRef.current.querySelectorAll<HTMLElement>(
-          'button, [href], video[controls], [tabindex]:not([tabindex="-1"])'
+          'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
         );
         if (focusables.length === 0) return;
         const first = focusables[0];
@@ -224,7 +224,7 @@ export function GalleryClient() {
               type="button"
               onClick={closeLightbox}
               aria-label="Close lightbox"
-              className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface/95 text-ink shadow-md hover:bg-mist"
+              className="absolute right-3 top-3 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface/95 text-ink shadow-md hover:bg-mist"
             >
               <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </button>
@@ -240,20 +240,18 @@ export function GalleryClient() {
                 />
               </div>
             ) : (
-              <div className="flex max-h-[72vh] w-full items-center justify-center bg-ink p-4">
-                <video
+              <div className="flex w-full items-center justify-center bg-ink p-4">
+                <SiteVideoPlayer
                   key={activeItem.src}
                   src={activeItem.src}
-                  poster={activeItem.poster}
-                  controls
+                  poster={activeItem.poster || ""}
+                  title={activeItem.caption}
+                  orientation={activeItem.orientation || "landscape"}
                   autoPlay
-                  playsInline
-                  loop
-                  aria-label={activeItem.caption}
                   className={
                     activeItem.orientation === "portrait"
-                      ? "max-h-[65vh] w-full max-w-[360px] rounded-xl bg-ink object-contain"
-                      : "aspect-video max-h-[65vh] w-full max-w-[1000px] rounded-xl bg-ink object-contain"
+                      ? "max-h-[65vh] max-w-[360px]"
+                      : "max-h-[65vh] max-w-[848px]"
                   }
                 />
               </div>

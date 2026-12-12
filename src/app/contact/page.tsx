@@ -1,14 +1,23 @@
 import { Suspense } from "react";
-import { Clock, ExternalLink, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import {
+  Clock,
+  ExternalLink,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  ShieldCheck,
+} from "lucide-react";
 import { buildWhatsAppUrl, siteConfig } from "@/config/site";
 import { createPageMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ContactFormClient } from "@/components/ContactFormClient";
+import { CopyButton } from "@/components/CopyButton";
 
 export const metadata = createPageMetadata({
   title: "Contact Us",
   description:
-    "Contact Classic Fogg Equipments (Durga Filter) in Coimbatore for HUMIFOGG humidification surveys and Classic RO plants.",
+    "Contact Classic Fogg & Aircool Systems in Peelamedu, Coimbatore for HUMIFOGG humidification surveys and Classic RO plants.",
   path: "/contact/",
 });
 
@@ -47,8 +56,34 @@ export default function ContactPage() {
               </Suspense>
             </div>
 
-            {/* Right: Stacked Info Cards */}
+            {/* Right: Stacked Info Cards + Business Details Card */}
             <div className="space-y-4 lg:col-span-5">
+              {/* Business Details (GSTIN + Copy) */}
+              <div className="card-elevated border-primary/30 bg-mist/40 p-5">
+                <div className="flex items-start gap-4">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface text-primary shadow-sm">
+                    <ShieldCheck className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                  </div>
+                  <div className="flex-1">
+                    <h2 className="text-base font-bold text-ink">
+                      Business Details
+                    </h2>
+                    <p className="mt-1 text-sm font-medium text-ink">
+                      {siteConfig.companyName}
+                    </p>
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface px-3 py-2">
+                      <span className="text-xs text-body">
+                        GSTIN:{" "}
+                        <span className="font-mono font-semibold text-ink tabular-nums">
+                          {siteConfig.gstin}
+                        </span>
+                      </span>
+                      <CopyButton value={siteConfig.gstin} label="GSTIN" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               <div className="card-elevated p-5">
                 <div className="flex items-start gap-4">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-mist text-primary">
@@ -124,7 +159,7 @@ export default function ContactPage() {
                   <div>
                     <h2 className="text-base font-bold text-ink">Address</h2>
                     <p className="mt-1 text-sm leading-relaxed text-body">
-                      {siteConfig.companyName} ({siteConfig.secondaryName})
+                      {siteConfig.companyName}
                       <br />
                       {siteConfig.address.full}
                     </p>
@@ -165,7 +200,7 @@ export default function ContactPage() {
             </div>
             <div className="mt-5 overflow-hidden rounded-2xl border border-border bg-subtle">
               <iframe
-                title="Classic Fogg Equipments (Durga Filter) Location Map"
+                title="Classic Fogg & Aircool Systems Location Map"
                 src={siteConfig.googleMapsEmbedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

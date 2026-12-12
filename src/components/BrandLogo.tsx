@@ -7,15 +7,42 @@ interface BrandLogoProps {
 
 export function BrandLogo({ asLink = true }: BrandLogoProps) {
   const lockup = (
-    <span className="inline-flex items-center">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/logo.svg"
-        alt={`${siteConfig.companyName} (${siteConfig.secondaryName})`}
-        width={220}
-        height={54}
-        className="h-12 w-auto sm:h-[52px]"
-      />
+    <span className="inline-flex shrink-0 items-center gap-2.5 text-left">
+      <svg
+        viewBox="0 0 46 46"
+        className="h-9 w-9 shrink-0 sm:h-10 sm:w-10"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="brandDropletGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#0F766E" />
+            <stop offset="100%" stopColor="#14B8A6" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M20 2C20 2 6 18.5 6 29.5C6 37.5 12.3 44 20 44C27.7 44 34 37.5 34 29.5C34 18.5 20 2 20 2Z"
+          fill="url(#brandDropletGrad)"
+        />
+        <path
+          d="M14.5 30C14.5 33.8 17 36.6 20 36.6"
+          stroke="#F0FDFA"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          fill="none"
+        />
+        <circle cx="38.5" cy="17" r="2.2" fill="#14B8A6" />
+        <circle cx="42" cy="24" r="1.7" fill="#0F766E" opacity="0.75" />
+        <circle cx="38" cy="30" r="1.4" fill="#14B8A6" opacity="0.85" />
+      </svg>
+
+      <span className="flex flex-col items-start justify-center leading-none">
+        <span className="whitespace-nowrap font-heading text-base font-bold tracking-tight text-brand-red sm:text-lg">
+          CLASSIC FOGG
+        </span>
+        <span className="mt-0.5 whitespace-nowrap text-[9.5px] font-semibold uppercase tracking-[0.14em] text-ink sm:text-[10.5px]">
+          &amp; AIRCOOL SYSTEMS
+        </span>
+      </span>
     </span>
   );
 
@@ -27,7 +54,7 @@ export function BrandLogo({ asLink = true }: BrandLogoProps) {
     <Link
       href="/"
       className="inline-flex shrink-0 items-center rounded-lg focus-visible:outline-2 focus-visible:outline-primary"
-      aria-label={`${siteConfig.companyName} (${siteConfig.secondaryName}) — Home`}
+      aria-label={`${siteConfig.companyName} - Home`}
     >
       {lockup}
     </Link>

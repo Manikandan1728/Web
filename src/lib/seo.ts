@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { isConfiguredValue, siteConfig } from "@/config/site";
+import { isConfiguredValue, siteConfig, siteTodos } from "@/config/site";
 import type { FaqItem } from "@/data/faq";
 
 interface PageSeoOptions {
@@ -19,7 +19,7 @@ export function createPageMetadata({
   const canonicalUrl = `${siteConfig.siteUrl.replace(/\/$/, "")}${normalizedPath}`;
   const fullTitle = title.includes(siteConfig.companyName)
     ? title
-    : `${title} | ${siteConfig.companyName} (${siteConfig.secondaryName})`;
+    : `${title} | ${siteConfig.companyName}`;
 
   return {
     title: fullTitle,
@@ -29,8 +29,7 @@ export function createPageMetadata({
       "fogging system for textile mills",
       "power saving humidification",
       "HUMIFOGG Systems",
-      "Classic Fogg Equipments",
-      "Durga Filter",
+      siteConfig.companyName,
       ...keywords,
     ],
     alternates: {
@@ -40,7 +39,7 @@ export function createPageMetadata({
       title: fullTitle,
       description,
       url: canonicalUrl,
-      siteName: `${siteConfig.companyName} (${siteConfig.secondaryName})`,
+      siteName: siteConfig.companyName,
       locale: "en_IN",
       type: "website",
       images: [
@@ -66,18 +65,19 @@ export function buildLocalBusinessJsonLd() {
   const payload: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    name: `${siteConfig.companyName} (${siteConfig.secondaryName})`,
+    name: siteConfig.companyName,
     description: siteConfig.positioningLine,
     url: baseUrl,
+    taxID: siteConfig.gstin,
     telephone: siteConfig.phones.map((p) => p.display),
-    email: siteConfig.emails[0].address,
+    email: siteConfig.emails.map((e) => e.address),
     image: `${baseUrl}/og-image.png`,
     logo: `${baseUrl}/logo.svg`,
     address: {
       "@type": "PostalAddress",
       streetAddress: `${siteConfig.address.line1}, ${siteConfig.address.line2}`,
       addressLocality: siteConfig.address.city,
-      postalCode: siteConfig.address.postalCode.replace(/\s+/g, ""),
+      postalCode: siteConfig.address.schemaPostalCode,
       addressRegion: siteConfig.address.state,
       addressCountry: "IN",
     },
@@ -86,13 +86,13 @@ export function buildLocalBusinessJsonLd() {
   };
 
   if (
-    isConfiguredValue(siteConfig.todos.geoLatitude) &&
-    isConfiguredValue(siteConfig.todos.geoLongitude)
+    isConfiguredValue(siteTodos.geoLatitude) &&
+    isConfiguredValue(siteTodos.geoLongitude)
   ) {
     payload.geo = {
       "@type": "GeoCoordinates",
-      latitude: siteConfig.todos.geoLatitude,
-      longitude: siteConfig.todos.geoLongitude,
+      latitude: siteTodos.geoLatitude,
+      longitude: siteTodos.geoLongitude,
     };
   }
 
@@ -126,7 +126,7 @@ export function buildProductJsonLd({
     },
     manufacturer: {
       "@type": "Organization",
-      name: `${siteConfig.companyName} (${siteConfig.secondaryName})`,
+      name: siteConfig.companyName,
     },
   };
 }

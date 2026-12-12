@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  --header-h: 68px;
   --color-primary: #0f766e;
   --color-primary-hover: #115e59;
   --color-accent: #14b8a6;
@@ -38,13 +39,24 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (min-width: 768px) {
+  :root {
+    --header-h: 102px;
+  }
+}
+
+section[id],
+article[id] {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
 body {
   background-color: var(--color-surface);
   color: var(--color-body);
   font-family: var(--font-sans);
   font-size: 17px;
   line-height: 1.7;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 h1,

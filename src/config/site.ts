@@ -12,8 +12,9 @@ export interface EmailEntry {
 }
 
 export const siteConfig = {
-  companyName: "Classic Fogg Equipments",
-  secondaryName: "Durga Filter",
+  companyName: "Classic Fogg & Aircool Systems",
+  shortName: "Classic Fogg",
+  gstin: "33AQWPV9176A1Z7",
   humidificationBrand: "HUMIFOGG Systems",
   roBrand: "Classic RO",
   roSystemName: "Water Guard RO",
@@ -21,17 +22,18 @@ export const siteConfig = {
   positioningLine:
     "Pioneers in power-saving ultra-fogging nozzles and high-pressure pumps for direct humidification in textile mills.",
   address: {
-    line1: "No. 55-D, J.K. Complex, Ramaswamy Nagar",
-    line2: "V.K. Road, Near Water Tank",
+    line1: "No. 39-B, Bharathy Nagar, Vilankurichi Road",
+    line2: "Peelamedu (Opp.) Water Tank",
     city: "Coimbatore",
-    postalCode: "641 035",
+    postalCode: "641 004",
+    schemaPostalCode: "641004",
     state: "Tamil Nadu",
     country: "India",
-    full: "No. 55-D, J.K. Complex, Ramaswamy Nagar, V.K. Road, Near Water Tank, Coimbatore – 641 035, Tamil Nadu, India",
+    full: "No. 39-B, Bharathy Nagar, Vilankurichi Road, Peelamedu (Opp.) Water Tank, Coimbatore - 641 004, Tamil Nadu, India",
   },
   hours: {
-    display: "Monday – Saturday, 9:00 AM – 6:00 PM. Sunday closed.",
-    short: "Mon – Sat: 9:00 AM – 6:00 PM (Sun Closed)",
+    display: "Monday - Saturday, 9:00 AM - 6:00 PM. Sunday closed.",
+    short: "Mon - Sat: 9:00 AM - 6:00 PM (Sun Closed)",
     schemaOrg: "Mo-Sa 09:00-18:00",
   },
   phones: [
@@ -51,9 +53,8 @@ export const siteConfig = {
   whatsapp: {
     number: "919043447080",
     display: "+91 90434 47080",
-    confirmation: "{{TODO: Confirm WhatsApp number (+91 90434 47080)}}",
     defaultMessage:
-      "Hello Classic Fogg Equipments, I would like to enquire about HUMIFOGG humidification / Classic RO systems.",
+      "Hello Classic Fogg & Aircool Systems, I would like to enquire about HUMIFOGG humidification / Classic RO systems.",
   },
   emails: [
     {
@@ -64,33 +65,13 @@ export const siteConfig = {
     {
       address: "durgafilters93@gmail.com",
       href: "mailto:durgafilters93@gmail.com",
-      label: "Durga Filter & Support",
+      label: "Support & Enquiries",
     },
   ] satisfies EmailEntry[],
   googleMapsEmbedUrl:
-    "https://maps.google.com/maps?q=Classic+Fogg+Equipments,+J.K.+Complex,+Ramaswamy+Nagar,+V.K.+Road,+Coimbatore+641035&output=embed",
+    "https://maps.google.com/maps?q=No+39-B+Bharathy+Nagar+Vilankurichi+Road+Peelamedu+Coimbatore+641004&output=embed",
   googleMapsDirectionsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Classic+Fogg+Equipments+JK+Complex+Ramaswamy+Nagar+VK+Road+Coimbatore+641035",
-  // Unconfirmed owner placeholders — NEVER rendered in visitor-facing UI when marked {{TODO}}
-  todos: {
-    yearEstablished: "{{TODO: Year established}}",
-    proprietorName: "{{TODO: Proprietor name}}",
-    gstin: "{{TODO: GSTIN}}",
-    installationsCount: "{{TODO: Number of installations}}",
-    domainName: "{{TODO: Domain name (e.g., https://classicfogg.in)}}",
-    geoLatitude: "{{TODO: Latitude}}",
-    geoLongitude: "{{TODO: Longitude}}",
-    socialLinks: {
-      facebook: "{{TODO: Facebook URL}}",
-      instagram: "{{TODO: Instagram URL}}",
-      linkedin: "{{TODO: LinkedIn URL}}",
-      youtube: "{{TODO: YouTube URL}}",
-    },
-    serviceRegionsConfirmation:
-      "{{TODO: Confirm service regions (Coimbatore, Tiruppur, Erode, Salem, Karur, Palladam, Somanur, and across Tamil Nadu)}}",
-    companyStory:
-      "{{TODO: Add founder/company story, year established, and key milestones for the About Us page.}}",
-  },
+    "https://www.google.com/maps/search/?api=1&query=No+39-B+Bharathy+Nagar+Vilankurichi+Road+Peelamedu+Coimbatore+641004",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://classicfogg.in",
   features: {
     showClients: false,
@@ -100,6 +81,24 @@ export const siteConfig = {
     endpoint: "https://api.web3forms.com/submit",
   },
   buildDate: "12 December 2026",
+} as const;
+
+// Unconfirmed owner placeholders — exported separately so client JS bundles never include {{TODO strings
+export const siteTodos = {
+  whatsappConfirmation: "{{TODO: Confirm WhatsApp number (+91 90434 47080)}}",
+  yearEstablished: "{{TODO: Year established}}",
+  proprietorName: "{{TODO: Proprietor name}}",
+  installationsCount: "{{TODO: Number of installations}}",
+  domainName: "{{TODO: Domain name (e.g., https://classicfogg.in)}}",
+  geoLatitude: "{{TODO: Latitude}}",
+  geoLongitude: "{{TODO: Longitude}}",
+  socialLinks: {
+    facebook: "{{TODO: Facebook URL}}",
+    instagram: "{{TODO: Instagram URL}}",
+    linkedin: "{{TODO: LinkedIn URL}}",
+    youtube: "{{TODO: YouTube URL}}",
+  },
+  secondAddress: "{{TODO: Second address (hidden until confirmed)}}",
 } as const;
 
 export function isConfiguredValue(value?: string | null): value is string {

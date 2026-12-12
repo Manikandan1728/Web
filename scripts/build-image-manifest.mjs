@@ -3,6 +3,7 @@ import path from "node:path";
 import sharp from "sharp";
 
 const realDir = path.resolve("public/images/real");
+const videosDir = path.resolve("public/videos");
 const outManifest = path.resolve("src/data/image-manifest.json");
 
 const slots = [
@@ -14,6 +15,7 @@ const slots = [
 ];
 
 fs.mkdirSync(realDir, { recursive: true });
+fs.mkdirSync(videosDir, { recursive: true });
 
 const manifest = {};
 let realCount = 0;
@@ -42,40 +44,103 @@ for (const slot of slots) {
   }
 }
 
-// Auto-discover any real/nozzle-*.webp photos placed by the owner without editing photos
 const realFiles = fs.existsSync(realDir) ? fs.readdirSync(realDir) : [];
-const nozzleFiles = realFiles
-  .filter((name) => /^nozzle-.*\.webp$/i.test(name))
-  .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
 
-const realNozzles = [];
-for (const filename of nozzleFiles) {
-  const fullPath = path.join(realDir, filename);
-  let width = 1000;
-  let height = 1000;
-  try {
-    const meta = await sharp(fullPath).metadata();
-    if (meta.width && meta.height) {
-      width = meta.width;
-      height = meta.height;
+async function collectByPrefix(prefixRegex, altText) {
+  const matches = realFiles
+    .filter((name) => prefixRegex.test(name))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
+
+  const items = [];
+  for (const filename of matches) {
+    const fullPath = path.join(realDir, filename);
+    let width = 1000;
+    let height = 1000;
+    try {
+      const meta = await sharp(fullPath).metadata();
+      if (meta.width && meta.height) {
+        width = meta.width;
+        height = meta.height;
+      }
+    } catch {
+      // Fallback to default square metadata
     }
-  } catch {
-    // Fallback to square metadata if image header read fails
+    items.push({
+      id: filename.replace(/\.webp$/i, ""),
+      filename,
+      src: `/images/real/${filename}`,
+      width,
+      height,
+      alt: altText,
+      caption: altText,
+    });
   }
-  realNozzles.push({
-    id: filename.replace(/\.webp$/i, ""),
+  return items;
+}
+
+const realNozzles = await collectByPrefix(/^nozzle-.*\.webp$/i, "Fog nozzle");
+const realRoPlants = await collectByPrefix(/^ro-plant-.*\.webp$/i, "Classic RO plant installation");
+
+// Auto-discover any .mp4 videos placed inside public/videos/
+const knownVideoTitles = {
+  "fogging-ceiling-mill": "Fog from ceiling nozzle lines in a textile mill",
+  "nozzle-line-installation-portrait": "Nozzle line installation",
+  "spinning-hall-walkthrough-portrait": "Spinning hall walkthrough",
+};
+
+const videoFiles = fs.existsSync(videosDir)
+  ? fs
+      .readdirSync(videosDir)
+      .filter((name) => /\.mp4$/i.test(name))
+      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }))
+  : [];
+
+const realVideos = [];
+for (const filename of videoFiles) {
+  const base = filename.replace(/\.mp4$/i, "");
+  const cleanBase = base.replace(/-portrait$/i, "");
+  const posterCandidate1 = `${base}-poster.webp`;
+  const posterCandidate2 = `${cleanBase}-poster.webp`;
+  const posterName = fs.existsSync(path.join(videosDir, posterCandidate1))
+    ? posterCandidate1
+    : fs.existsSync(path.join(videosDir, posterCandidate2))
+      ? posterCandidate2
+      : "";
+
+  let orientation = base.toLowerCase().includes("portrait") ? "portrait" : "landscape";
+  let width = orientation === "portrait" ? 360 : 848;
+  let height = orientation === "portrait" ? 640 : 478;
+
+  if (posterName) {
+    try {
+      const meta = await sharp(path.join(videosDir, posterName)).metadata();
+      if (meta.width && meta.height) {
+        width = meta.width;
+        height = meta.height;
+        orientation = meta.height > meta.width ? "portrait" : "landscape";
+      }
+    } catch {
+      // Retain default orientation & dimensions
+    }
+  }
+
+  realVideos.push({
+    id: base,
     filename,
-    src: `/images/real/${filename}`,
+    src: `/videos/${filename}`,
+    poster: posterName ? `/videos/${posterName}` : "",
+    title: knownVideoTitles[base] || cleanBase.replace(/-/g, " "),
+    orientation,
     width,
     height,
-    alt: "Fog nozzle",
-    caption: "Fog nozzle",
   });
 }
 
 manifest.__realNozzles = realNozzles;
+manifest.__realRoPlants = realRoPlants;
+manifest.__realVideos = realVideos;
 
 fs.writeFileSync(outManifest, JSON.stringify(manifest, null, 2) + "\n", "utf8");
 console.log(
-  `Image manifest built: ${realCount} real, ${slots.length - realCount} optional (${realNozzles.length} auto nozzle photos).`
+  `Image manifest built: ${realCount} real slots (${realRoPlants.length} RO photos, ${realNozzles.length} nozzle photos, ${realVideos.length} videos).`
 );

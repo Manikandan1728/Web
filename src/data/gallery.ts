@@ -1,5 +1,10 @@
 import { siteConfig } from "@/config/site";
-import { getImageAsset, getRealNozzlePhotos } from "./images";
+import {
+  getImageAsset,
+  getRealNozzlePhotos,
+  getRealRoPhotos,
+  getRealVideos,
+} from "./images";
 
 export type GalleryCategory =
   | "All"
@@ -24,77 +29,49 @@ export interface GalleryMediaItem {
 const formatCaption = (label: string) =>
   siteConfig.features.confirmedOwnProjects ? `Client project — ${label}` : label;
 
-const realRo01 = getImageAsset("ro-plant-01");
-const realRo02 = getImageAsset("ro-plant-02");
-const realRo03 = getImageAsset("ro-plant-03");
-const realPump01 = getImageAsset("pump-01");
+const realRoPhotos = getRealRoPhotos();
 const realNozzles = getRealNozzlePhotos();
+const realPump01 = getImageAsset("pump-01");
+const allVideos = getRealVideos();
+
+const findVideo = (id: string) => allVideos.find((v) => v.id === id);
+const knownVideoIds = new Set([
+  "fogging-ceiling-mill",
+  "nozzle-line-installation-portrait",
+  "spinning-hall-walkthrough-portrait",
+]);
+
+const videoToGallery = (v: ReturnType<typeof getRealVideos>[number]): GalleryMediaItem => ({
+  id: `video-${v.id}`,
+  kind: "video",
+  src: v.src,
+  poster: v.poster,
+  orientation: v.orientation,
+  width: v.width,
+  height: v.height,
+  category: "Videos",
+  caption: formatCaption(v.title),
+  alt: v.title,
+});
+
+const fogVideo = findVideo("fogging-ceiling-mill");
+const installVideo = findVideo("nozzle-line-installation-portrait");
+const spinningVideo = findVideo("spinning-hall-walkthrough-portrait");
+const extraVideos = allVideos.filter((v) => !knownVideoIds.has(v.id));
 
 const rawGalleryItems: Array<GalleryMediaItem | null> = [
-  // 1. Fog video
-  {
-    id: "video-fogging-ceiling-mill",
-    kind: "video",
-    src: "/videos/fogging-ceiling-mill.mp4",
-    poster: "/videos/fogging-ceiling-mill-poster.webp",
-    orientation: "landscape",
-    width: 848,
-    height: 478,
-    category: "Videos",
-    caption: formatCaption("Fog from ceiling nozzle lines in a textile mill"),
-    alt: "Fog from ceiling nozzle lines in a textile mill",
-  },
-  // 2. Nozzle installation video
-  {
-    id: "video-nozzle-line-installation",
-    kind: "video",
-    src: "/videos/nozzle-line-installation-portrait.mp4",
-    poster: "/videos/nozzle-line-installation-poster.webp",
-    orientation: "portrait",
-    width: 478,
-    height: 850,
-    category: "Videos",
-    caption: formatCaption("Nozzle line installation"),
-    alt: "Nozzle line installation",
-  },
-  // 3. Three real RO photos
-  realRo01.src
-    ? {
-        id: "ro-plant-01",
-        kind: "image",
-        src: realRo01.src,
-        width: realRo01.width,
-        height: realRo01.height,
-        category: "RO Plants",
-        caption: formatCaption("Classic RO plant installation"),
-        alt: "Classic RO plant installation",
-      }
-    : null,
-  realRo02.src
-    ? {
-        id: "ro-plant-02",
-        kind: "image",
-        src: realRo02.src,
-        width: realRo02.width,
-        height: realRo02.height,
-        category: "RO Plants",
-        caption: formatCaption("Classic RO plant installation"),
-        alt: "Classic RO plant installation",
-      }
-    : null,
-  realRo03.src
-    ? {
-        id: "ro-plant-03",
-        kind: "image",
-        src: realRo03.src,
-        width: realRo03.width,
-        height: realRo03.height,
-        category: "RO Plants",
-        caption: formatCaption("Classic RO plant installation"),
-        alt: "Classic RO plant installation",
-      }
-    : null,
-  // 4. Pump photo
+  fogVideo ? videoToGallery(fogVideo) : null,
+  installVideo ? videoToGallery(installVideo) : null,
+  ...realRoPhotos.map((ro) => ({
+    id: ro.id,
+    kind: "image" as const,
+    src: ro.src,
+    width: ro.width,
+    height: ro.height,
+    category: "RO Plants" as const,
+    caption: formatCaption("Classic RO plant installation"),
+    alt: ro.alt,
+  })),
   realPump01.src
     ? {
         id: "pump-01",
@@ -107,7 +84,6 @@ const rawGalleryItems: Array<GalleryMediaItem | null> = [
         alt: "High-pressure pump unit",
       }
     : null,
-  // 5. Auto-discovered real/nozzle-*.webp photos (hidden until added)
   ...realNozzles.map((nozzle) => ({
     id: nozzle.id,
     kind: "image" as const,
@@ -118,19 +94,8 @@ const rawGalleryItems: Array<GalleryMediaItem | null> = [
     caption: formatCaption("Fog nozzle"),
     alt: "Fog nozzle",
   })),
-  // 6. Spinning hall walkthrough video
-  {
-    id: "video-spinning-hall-walkthrough",
-    kind: "video",
-    src: "/videos/spinning-hall-walkthrough-portrait.mp4",
-    poster: "/videos/spinning-hall-walkthrough-poster.webp",
-    orientation: "portrait",
-    width: 360,
-    height: 640,
-    category: "Videos",
-    caption: formatCaption("Spinning hall walkthrough"),
-    alt: "Spinning hall walkthrough",
-  },
+  spinningVideo ? videoToGallery(spinningVideo) : null,
+  ...extraVideos.map(videoToGallery),
 ];
 
 export const galleryItems: GalleryMediaItem[] = rawGalleryItems.filter(

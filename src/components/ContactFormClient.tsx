@@ -119,7 +119,7 @@ export function ContactFormClient() {
 
   const buildSummaryText = () =>
     [
-      "Hello Classic Fogg Equipments (Durga Filter),",
+      `Hello ${siteConfig.companyName},`,
       `Name: ${name.trim() || "Not provided"}`,
       `Phone: ${phone.trim() || "Not provided"}`,
       email.trim() ? `Email: ${email.trim()}` : "",

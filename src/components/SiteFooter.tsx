@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { footerQuickLinks } from "@/data/navigation";
 import { BrandLogo } from "./BrandLogo";
@@ -8,10 +8,10 @@ export function SiteFooter() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-border bg-subtle pb-24 text-body md:pb-20">
+    <footer className="border-t border-border bg-subtle pb-24 text-body md:pb-16">
       <div className="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
-          {/* Logo Block & Hours */}
+          {/* Logo Block, Hours & GSTIN */}
           <div className="lg:col-span-5">
             <BrandLogo asLink={false} />
             <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-primary">
@@ -27,6 +27,19 @@ export function SiteFooter() {
                 aria-hidden="true"
               />
               <span>{siteConfig.hours.display}</span>
+            </p>
+            <p className="mt-2.5 flex items-center gap-2 text-xs text-ink">
+              <ShieldCheck
+                className="h-4 w-4 shrink-0 text-primary"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <span>
+                GSTIN:{" "}
+                <span className="font-mono font-semibold tabular-nums">
+                  {siteConfig.gstin}
+                </span>
+              </span>
             </p>
           </div>
 
@@ -100,8 +113,7 @@ export function SiteFooter() {
         {/* Legal Link & Copyright Row */}
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 text-xs text-body sm:flex-row sm:items-center">
           <p>
-            © {currentYear} {siteConfig.companyName} ({siteConfig.secondaryName}).
-            All rights reserved.
+            © {currentYear} {siteConfig.companyName}. All rights reserved.
           </p>
           <Link
             href="/legal/"

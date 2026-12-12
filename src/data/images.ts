@@ -254,7 +254,7 @@ export interface ResolvedImageEntry {
   alt: string;
 }
 
-export interface RealNozzleAsset {
+export interface RealPhotoAsset {
   id: string;
   filename: string;
   src: string;
@@ -262,6 +262,19 @@ export interface RealNozzleAsset {
   height: number;
   alt: string;
   caption: string;
+}
+
+export type RealNozzleAsset = RealPhotoAsset;
+
+export interface RealVideoAsset {
+  id: string;
+  filename: string;
+  src: string;
+  poster: string;
+  title: string;
+  orientation: "landscape" | "portrait";
+  width: number;
+  height: number;
 }
 
 import manifestJson from "./image-manifest.json";
@@ -276,12 +289,22 @@ export function getImageAsset(id: ImageSlotId): ResolvedImageEntry {
       sourceLayer: "placeholder",
       width: imageSlots[id]?.width || 1000,
       height: imageSlots[id]?.height || 750,
-      alt: imageSlots[id]?.alt || "Classic Fogg Equipments image",
+      alt: imageSlots[id]?.alt || "Classic Fogg & Aircool Systems image",
     }
   );
 }
 
-export function getRealNozzlePhotos(): RealNozzleAsset[] {
+export function getRealNozzlePhotos(): RealPhotoAsset[] {
   const list = rawManifest.__realNozzles;
-  return Array.isArray(list) ? (list as RealNozzleAsset[]) : [];
+  return Array.isArray(list) ? (list as RealPhotoAsset[]) : [];
+}
+
+export function getRealRoPhotos(): RealPhotoAsset[] {
+  const list = rawManifest.__realRoPlants;
+  return Array.isArray(list) ? (list as RealPhotoAsset[]) : [];
+}
+
+export function getRealVideos(): RealVideoAsset[] {
+  const list = rawManifest.__realVideos;
+  return Array.isArray(list) ? (list as RealVideoAsset[]) : [];
 }

@@ -57,7 +57,8 @@ export default function HumidificationPage() {
       {/* Sticky Mini-Menu */}
       <nav
         aria-label="Humidification sections"
-        className="sticky top-[68px] z-30 border-b border-border bg-surface/95 backdrop-blur md:top-[105px]"
+        style={{ top: "var(--header-h)" }}
+        className="sticky z-30 border-b border-border bg-surface/95 backdrop-blur"
       >
         <div className="mx-auto flex max-w-[1200px] gap-2 overflow-x-auto px-4 py-3 sm:px-6 lg:px-8">
           {humidificationSections.map((sec) => (
@@ -88,7 +89,7 @@ export default function HumidificationPage() {
             <section
               key={sec.id}
               id={sec.id}
-              className={`scroll-mt-36 border-b border-border py-16 lg:py-20 ${
+              className={`scroll-mt-[calc(var(--header-h)+16px)] border-b border-border py-16 lg:py-20 ${
                 idx % 2 === 1 ? "bg-subtle" : "bg-surface"
               }`}
             >
@@ -201,7 +202,7 @@ export default function HumidificationPage() {
       {/* Compact Savings Estimator */}
       <section
         id="estimator"
-        className="scroll-mt-36 bg-surface py-16 lg:py-20"
+        className="scroll-mt-[calc(var(--header-h)+16px)] bg-surface py-16 lg:py-20"
       >
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <div className="mb-8 max-w-2xl">

@@ -24,7 +24,7 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: `${siteConfig.companyName} (${siteConfig.secondaryName}) | ${siteConfig.tagline}`,
+    default: `${siteConfig.companyName} | ${siteConfig.tagline}`,
     template: `%s`,
   },
   description: siteConfig.positioningLine,

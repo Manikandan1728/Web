@@ -33,6 +33,11 @@ function walk(dir) {
 
 if (fs.existsSync(outDir)) {
   walk(outDir);
+  // Ensure unapproved pending archives are never exported into publishable out/
+  const exportedZip = path.join(outDir, "images", "nozzle-photos-pending.zip");
+  if (fs.existsSync(exportedZip)) {
+    fs.rmSync(exportedZip, { force: true });
+  }
   console.log("Post-build export segment paths flattened successfully.");
   execSync("node scripts/check-placeholders.mjs", { stdio: "inherit" });
 }

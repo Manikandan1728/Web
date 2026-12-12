@@ -34,5 +34,66 @@
     "height": 724,
     "alt": "Classic RO plant installation"
   },
-  "__realNozzles": []
+  "__realNozzles": [],
+  "__realRoPlants": [
+    {
+      "id": "ro-plant-01",
+      "filename": "ro-plant-01.webp",
+      "src": "/images/real/ro-plant-01.webp",
+      "width": 1000,
+      "height": 918,
+      "alt": "Classic RO plant installation",
+      "caption": "Classic RO plant installation"
+    },
+    {
+      "id": "ro-plant-02",
+      "filename": "ro-plant-02.webp",
+      "src": "/images/real/ro-plant-02.webp",
+      "width": 1000,
+      "height": 792,
+      "alt": "Classic RO plant installation",
+      "caption": "Classic RO plant installation"
+    },
+    {
+      "id": "ro-plant-03",
+      "filename": "ro-plant-03.webp",
+      "src": "/images/real/ro-plant-03.webp",
+      "width": 1000,
+      "height": 724,
+      "alt": "Classic RO plant installation",
+      "caption": "Classic RO plant installation"
+    }
+  ],
+  "__realVideos": [
+    {
+      "id": "fogging-ceiling-mill",
+      "filename": "fogging-ceiling-mill.mp4",
+      "src": "/videos/fogging-ceiling-mill.mp4",
+      "poster": "/videos/fogging-ceiling-mill-poster.webp",
+      "title": "Fog from ceiling nozzle lines in a textile mill",
+      "orientation": "landscape",
+      "width": 848,
+      "height": 478
+    },
+    {
+      "id": "nozzle-line-installation-portrait",
+      "filename": "nozzle-line-installation-portrait.mp4",
+      "src": "/videos/nozzle-line-installation-portrait.mp4",
+      "poster": "/videos/nozzle-line-installation-poster.webp",
+      "title": "Nozzle line installation",
+      "orientation": "portrait",
+      "width": 478,
+      "height": 850
+    },
+    {
+      "id": "spinning-hall-walkthrough-portrait",
+      "filename": "spinning-hall-walkthrough-portrait.mp4",
+      "src": "/videos/spinning-hall-walkthrough-portrait.mp4",
+      "poster": "/videos/spinning-hall-walkthrough-poster.webp",
+      "title": "Spinning hall walkthrough",
+      "orientation": "portrait",
+      "width": 360,
+      "height": 640
+    }
+  ]
 }
