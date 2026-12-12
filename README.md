@@ -1,6 +1,6 @@
 # Classic Fogg & Aircool Systems — Website
 
-Static Next.js (App Router, TypeScript, Tailwind CSS) website for **Classic Fogg & Aircool Systems** in Peelamedu, Coimbatore, Tamil Nadu (GSTIN: `33AQWPV9176A1Z7`) — showcasing **HUMIFOGG Systems** and **Classic RO / Water Guard RO** plants.
+Static Next.js (App Router, TypeScript, Tailwind CSS) website for **Classic Fogg & Aircool Systems** in Peelamedu, Coimbatore, Tamil Nadu (GSTIN: `33AQWPV9176A1Z7`) — showcasing **HUMIFOGG Systems** and **Classic RO** plants.
 
 ## Local Development
 
@@ -29,7 +29,7 @@ npx serve out
 
 - `/` — Home
 - `/humidification/` — Direct Humidification, Plant Modification, Nozzles & Pumps, Automation, Savings Estimator
-- `/ro-plants/` — Classic RO / Water Guard RO (10–2,000 L/h), photo gallery, specifications, RO vs UV table
+- `/ro-plants/` — Classic RO Plants (10–2,000 L/h), capacity picker, photo gallery, specifications, RO vs UV table
 - `/gallery/` — Filterable photo & video showcase with lightbox
 - `/contact/` — Enquiry form (Web3Forms + WhatsApp/Email fallback), GSTIN business card, hours, map
 - `/legal/` — Terms & Conditions, Privacy Policy, Disclaimer, Warranty & Service Policy

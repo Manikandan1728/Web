@@ -9,9 +9,24 @@ const outManifest = path.resolve("src/data/image-manifest.json");
 const slots = [
   { id: "hero-mill", width: 1280, height: 720, alt: "Textile spinning and weaving mill hall equipped with overhead direct fogging lines" },
   { id: "pump-01", width: 1000, height: 849, alt: "High-pressure pump unit" },
-  { id: "ro-plant-01", width: 1000, height: 918, alt: "Classic RO plant installation" },
-  { id: "ro-plant-02", width: 1000, height: 792, alt: "Classic RO plant installation" },
-  { id: "ro-plant-03", width: 1000, height: 724, alt: "Classic RO plant installation" },
+  {
+    id: "ro-plant-01",
+    width: 1000,
+    height: 918,
+    alt: "RO plant with blue pressure vessel, stainless steel RO skid and dosing tank",
+  },
+  {
+    id: "ro-plant-02",
+    width: 1000,
+    height: 792,
+    alt: "RO plant with beige pressure vessel, two blue filter housings, vertical pump and control panel",
+  },
+  {
+    id: "ro-plant-03",
+    width: 1000,
+    height: 724,
+    alt: "RO plant with blue pressure vessel, stainless steel skid with flow meters and dosing pump",
+  },
 ];
 
 fs.mkdirSync(realDir, { recursive: true });
@@ -46,7 +61,13 @@ for (const slot of slots) {
 
 const realFiles = fs.existsSync(realDir) ? fs.readdirSync(realDir) : [];
 
-async function collectByPrefix(prefixRegex, altText) {
+const knownRoAlts = {
+  "ro-plant-01.webp": "RO plant with blue pressure vessel, stainless steel RO skid and dosing tank",
+  "ro-plant-02.webp": "RO plant with beige pressure vessel, two blue filter housings, vertical pump and control panel",
+  "ro-plant-03.webp": "RO plant with blue pressure vessel, stainless steel skid with flow meters and dosing pump",
+};
+
+async function collectByPrefix(prefixRegex, defaultAlt, altMap = {}) {
   const matches = realFiles
     .filter((name) => prefixRegex.test(name))
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
@@ -71,15 +92,15 @@ async function collectByPrefix(prefixRegex, altText) {
       src: `/images/real/${filename}`,
       width,
       height,
-      alt: altText,
-      caption: altText,
+      alt: altMap[filename] || defaultAlt,
+      caption: defaultAlt,
     });
   }
   return items;
 }
 
 const realNozzles = await collectByPrefix(/^nozzle-.*\.webp$/i, "Fog nozzle");
-const realRoPlants = await collectByPrefix(/^ro-plant-.*\.webp$/i, "Classic RO plant installation");
+const realRoPlants = await collectByPrefix(/^ro-plant-.*\.webp$/i, "Classic RO plant installation", knownRoAlts);
 
 // Auto-discover any .mp4 videos placed inside public/videos/
 const knownVideoTitles = {

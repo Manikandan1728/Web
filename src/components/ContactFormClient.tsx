@@ -48,13 +48,23 @@ function isValidIndianMobile(raw: string): boolean {
 export function ContactFormClient() {
   const searchParams = useSearchParams();
 
+  const web3formsKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim() || "";
+  const hasWeb3FormsKey = Boolean(web3formsKey);
+
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [interest, setInterest] = useState<string>(() =>
     normalizeInterest(searchParams.get("interest"))
   );
-  const [message, setMessage] = useState(() => searchParams.get("message") || "");
+  const [message, setMessage] = useState(() => {
+    const presetMsg = searchParams.get("message");
+    if (presetMsg) return presetMsg;
+    const presetCapacity = searchParams.get("capacity");
+    return presetCapacity
+      ? `Hi, I am interested in a ${presetCapacity} L/h RO plant.`
+      : "";
+  });
   const [consent, setConsent] = useState(false);
   const [botcheck, setBotcheck] = useState("");
 
@@ -167,14 +177,11 @@ export function ContactFormClient() {
     }
     setIsOffline(false);
 
-    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
-    if (!accessKey) {
-      setStatus("error");
-      setBannerMessage(
-        "Online submission is temporarily unavailable. Your message has been preserved — please send it via WhatsApp or Email below."
-      );
+    if (!web3formsKey) {
       return;
     }
+
+    const accessKey = web3formsKey;
 
     setStatus("submitting");
     setBannerMessage("");
@@ -490,6 +497,15 @@ export function ContactFormClient() {
         </div>
       </div>
 
+      {!hasWeb3FormsKey && (
+        <div className="mt-6 rounded-xl border border-primary/25 bg-mist p-4 text-sm text-ink">
+          <p className="font-medium">
+            Send your enquiry directly on WhatsApp or by email with the details
+            above pre-filled.
+          </p>
+        </div>
+      )}
+
       {status === "error" && bannerMessage && (
         <div
           role="alert"
@@ -526,30 +542,52 @@ export function ContactFormClient() {
         </div>
       )}
 
-      <div className="mt-6 grid gap-3 sm:grid-cols-2">
-        <button
-          type="submit"
-          disabled={status === "submitting"}
-          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-surface transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {status === "submitting" ? (
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-          ) : (
-            <Send className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-          )}
-          <span>{status === "submitting" ? "Sending..." : "Submit Enquiry"}</span>
-        </button>
+      {hasWeb3FormsKey ? (
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          <button
+            type="submit"
+            disabled={status === "submitting"}
+            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-surface transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {status === "submitting" ? (
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+            ) : (
+              <Send className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            )}
+            <span>{status === "submitting" ? "Sending..." : "Submit Enquiry"}</span>
+          </button>
 
-        <a
-          href={whatsappFallbackUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-whatsapp px-6 text-sm font-semibold text-ink transition hover:brightness-95"
-        >
-          <MessageCircle className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
-          <span>Send on WhatsApp</span>
-        </a>
-      </div>
+          <a
+            href={whatsappFallbackUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-whatsapp px-6 text-sm font-semibold text-ink transition hover:brightness-95"
+          >
+            <MessageCircle className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
+            <span>Send on WhatsApp</span>
+          </a>
+        </div>
+      ) : (
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          <a
+            href={whatsappFallbackUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-whatsapp px-6 text-sm font-semibold text-ink transition hover:brightness-95"
+          >
+            <MessageCircle className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
+            <span>Send on WhatsApp</span>
+          </a>
+
+          <a
+            href={mailtoFallbackUrl}
+            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-primary bg-surface px-6 text-sm font-semibold text-primary transition hover:bg-mist"
+          >
+            <Mail className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            <span>Email Enquiry</span>
+          </a>
+        </div>
+      )}
     </form>
   );
 }

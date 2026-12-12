@@ -49,12 +49,6 @@ export const metadata = createPageMetadata({
   description:
     "HUMIFOGG ultra-fogging humidification systems cutting textile mill power costs by up to 90%, plant modification retrofits, and Classic RO water purifiers in Coimbatore.",
   path: "/",
-  keywords: [
-    "textile humidification Coimbatore",
-    "fogging system for textile mills",
-    "power saving humidification",
-    "RO plant Coimbatore",
-  ],
 });
 
 const stepIcons = [ClipboardList, Compass, Wrench, Settings];
@@ -224,7 +218,7 @@ export default function HomePage() {
                     Classic RO Purifiers
                   </h3>
                   <p className="mt-2 text-base text-body">
-                    Water Guard RO plants from 10 to 2,000 L/h for safe drinking
+                    Classic RO plants from 10 to 2,000 L/h for safe drinking
                     and low-TDS feed water.
                   </p>
                 </div>
@@ -340,13 +334,13 @@ export default function HomePage() {
                   Classic RO Water Plants
                 </h2>
                 <p className="mt-3 text-base text-body">
-                  Water Guard RO purification units from 10 to 2,000 litres per
+                  Classic RO purification units from 10 to 2,000 litres per
                   hour.
                 </p>
                 <ul className="mt-5 space-y-3">
                   {[
                     "Removes dissolved salts, bacteria, and hardness",
-                    "Chemical-free purification without bleaching powder",
+                    "No bleaching powder or chlorine added to purify water",
                     "Safe drinking water and low-TDS fogging feed",
                   ].map((item) => (
                     <li

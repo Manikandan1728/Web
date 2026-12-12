@@ -17,7 +17,7 @@ export const siteConfig = {
   gstin: "33AQWPV9176A1Z7",
   humidificationBrand: "HUMIFOGG Systems",
   roBrand: "Classic RO",
-  roSystemName: "Water Guard RO",
+  roSystemName: "Classic RO",
   tagline: "Power Saving Humidification",
   positioningLine:
     "Pioneers in power-saving ultra-fogging nozzles and high-pressure pumps for direct humidification in textile mills.",
@@ -76,7 +76,7 @@ export const siteConfig = {
     "https://maps.google.com/maps?q=11.044608,77.012265&z=17&output=embed",
   mapDirectionsUrl:
     "https://www.google.com/maps/dir/?api=1&destination=11.044608,77.012265",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://classicfogg.in",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://classicfogg.vercel.app",
   features: {
     showClients: false,
     confirmedOwnProjects: false,
@@ -93,7 +93,7 @@ export const siteTodos = {
   yearEstablished: "{{TODO: Year established}}",
   proprietorName: "{{TODO: Proprietor name}}",
   installationsCount: "{{TODO: Number of installations}}",
-  domainName: "{{TODO: Domain name (e.g., https://classicfogg.in)}}",
+  domainName: "{{TODO: Domain name (e.g., https://classicfogg.vercel.app)}}",
   socialLinks: {
     facebook: "{{TODO: Facebook URL}}",
     instagram: "{{TODO: Instagram URL}}",

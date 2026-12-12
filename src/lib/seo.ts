@@ -6,32 +6,27 @@ interface PageSeoOptions {
   title: string;
   description: string;
   path: string;
-  keywords?: string[];
+  exactTitle?: boolean;
 }
 
 export function createPageMetadata({
   title,
   description,
   path,
-  keywords = [],
+  exactTitle = false,
 }: PageSeoOptions): Metadata {
+  const baseUrl = siteConfig.siteUrl.replace(/\/$/, "");
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-  const canonicalUrl = `${siteConfig.siteUrl.replace(/\/$/, "")}${normalizedPath}`;
-  const fullTitle = title.includes(siteConfig.companyName)
-    ? title
-    : `${title} | ${siteConfig.companyName}`;
+  const canonicalUrl = `${baseUrl}${normalizedPath}`;
+  const ogImageUrl = `${baseUrl}/og-image.png`;
+  const fullTitle =
+    exactTitle || title.includes(siteConfig.companyName)
+      ? title
+      : `${title} | ${siteConfig.companyName}`;
 
   return {
     title: fullTitle,
     description,
-    keywords: [
-      "textile humidification Coimbatore",
-      "fogging system for textile mills",
-      "power saving humidification",
-      "HUMIFOGG Systems",
-      siteConfig.companyName,
-      ...keywords,
-    ],
     alternates: {
       canonical: canonicalUrl,
     },
@@ -44,7 +39,7 @@ export function createPageMetadata({
       type: "website",
       images: [
         {
-          url: "/og-image.png",
+          url: ogImageUrl,
           width: 1200,
           height: 630,
           alt: `${siteConfig.companyName} — ${siteConfig.tagline}`,
@@ -55,7 +50,7 @@ export function createPageMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: ["/og-image.png"],
+      images: [ogImageUrl],
     },
   };
 }

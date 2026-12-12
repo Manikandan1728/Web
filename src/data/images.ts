@@ -225,7 +225,7 @@ export const imageSlots: Record<ImageSlotId, ImageSlotDefinition> = {
     filename: "ro-plant-01.webp",
     width: 1000,
     height: 918,
-    alt: "Classic RO plant installation",
+    alt: "RO plant with blue pressure vessel, stainless steel RO skid and dosing tank",
     isStock: false,
   },
   "ro-plant-02": {
@@ -233,7 +233,7 @@ export const imageSlots: Record<ImageSlotId, ImageSlotDefinition> = {
     filename: "ro-plant-02.webp",
     width: 1000,
     height: 792,
-    alt: "Classic RO plant installation",
+    alt: "RO plant with beige pressure vessel, two blue filter housings, vertical pump and control panel",
     isStock: false,
   },
   "ro-plant-03": {
@@ -241,7 +241,7 @@ export const imageSlots: Record<ImageSlotId, ImageSlotDefinition> = {
     filename: "ro-plant-03.webp",
     width: 1000,
     height: 724,
-    alt: "Classic RO plant installation",
+    alt: "RO plant with blue pressure vessel, stainless steel skid with flow meters and dosing pump",
     isStock: false,
   },
 };

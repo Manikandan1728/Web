@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, Calculator, Phone } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { ArrowRight, Calculator, MessageCircle, Phone } from "lucide-react";
+import { buildWhatsAppUrl, siteConfig } from "@/config/site";
 
 interface CtaBandProps {
   eyebrow?: string;
@@ -9,6 +9,7 @@ interface CtaBandProps {
   primaryLabel?: string;
   primaryHref?: string;
   showCalculator?: boolean;
+  showWhatsapp?: boolean;
 }
 
 export function CtaBand({
@@ -18,6 +19,7 @@ export function CtaBand({
   primaryLabel = "Get a Free Site Survey",
   primaryHref = "/contact/",
   showCalculator = false,
+  showWhatsapp = false,
 }: CtaBandProps) {
   return (
     <section className="border-t border-border bg-mist py-16 lg:py-24">
@@ -56,6 +58,17 @@ export function CtaBand({
             >
               <Phone className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               <span>Call {siteConfig.phones[0].short}</span>
+            </a>
+          )}
+          {showWhatsapp && (
+            <a
+              href={buildWhatsAppUrl("Hi, I need details about an RO plant")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-whatsapp px-5 text-sm font-semibold text-ink transition hover:brightness-95"
+            >
+              <MessageCircle className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
+              <span>WhatsApp</span>
             </a>
           )}
         </div>

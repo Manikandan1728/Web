@@ -15,11 +15,6 @@ export const metadata = createPageMetadata({
   description:
     "Direct humidification saving up to 90% power, existing plant modification retrofits, ultra-fogging nozzles, high-pressure pumps, and ±1% humidity automation.",
   path: "/humidification/",
-  keywords: [
-    "direct humidification system",
-    "humidification plant modification",
-    "fog nozzles for spinning mill",
-  ],
 });
 
 export default function HumidificationPage() {

@@ -35,9 +35,13 @@ export function BrandLogo({ asLink = true }: BrandLogoProps) {
         <circle cx="38" cy="30" r="1.4" fill="#14B8A6" opacity="0.85" />
       </svg>
 
-      <span className="flex flex-col items-start justify-center leading-none">
+      <span
+        aria-label={siteConfig.companyName}
+        className="flex flex-col items-start justify-center leading-none"
+      >
         <span className="whitespace-nowrap font-heading text-base font-bold tracking-tight text-brand-red sm:text-lg">
           CLASSIC FOGG
+          <span className="inline-block w-0 overflow-hidden whitespace-pre"> </span>
         </span>
         <span className="mt-0.5 whitespace-nowrap text-[9.5px] font-semibold uppercase tracking-[0.14em] text-ink sm:text-[10.5px]">
           &amp; AIRCOOL SYSTEMS

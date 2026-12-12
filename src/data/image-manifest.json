@@ -18,21 +18,21 @@
     "sourceLayer": "real",
     "width": 1000,
     "height": 918,
-    "alt": "Classic RO plant installation"
+    "alt": "RO plant with blue pressure vessel, stainless steel RO skid and dosing tank"
   },
   "ro-plant-02": {
     "src": "/images/real/ro-plant-02.webp",
     "sourceLayer": "real",
     "width": 1000,
     "height": 792,
-    "alt": "Classic RO plant installation"
+    "alt": "RO plant with beige pressure vessel, two blue filter housings, vertical pump and control panel"
   },
   "ro-plant-03": {
     "src": "/images/real/ro-plant-03.webp",
     "sourceLayer": "real",
     "width": 1000,
     "height": 724,
-    "alt": "Classic RO plant installation"
+    "alt": "RO plant with blue pressure vessel, stainless steel skid with flow meters and dosing pump"
   },
   "__realNozzles": [],
   "__realRoPlants": [
@@ -42,7 +42,7 @@
       "src": "/images/real/ro-plant-01.webp",
       "width": 1000,
       "height": 918,
-      "alt": "Classic RO plant installation",
+      "alt": "RO plant with blue pressure vessel, stainless steel RO skid and dosing tank",
       "caption": "Classic RO plant installation"
     },
     {
@@ -51,7 +51,7 @@
       "src": "/images/real/ro-plant-02.webp",
       "width": 1000,
       "height": 792,
-      "alt": "Classic RO plant installation",
+      "alt": "RO plant with beige pressure vessel, two blue filter housings, vertical pump and control panel",
       "caption": "Classic RO plant installation"
     },
     {
@@ -60,7 +60,7 @@
       "src": "/images/real/ro-plant-03.webp",
       "width": 1000,
       "height": 724,
-      "alt": "Classic RO plant installation",
+      "alt": "RO plant with blue pressure vessel, stainless steel skid with flow meters and dosing pump",
       "caption": "Classic RO plant installation"
     }
   ],

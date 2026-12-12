@@ -47,8 +47,44 @@ export default function ContactPage() {
             <div className="lg:col-span-7">
               <Suspense
                 fallback={
-                  <div className="card-elevated p-8 text-sm text-body">
-                    Loading enquiry form...
+                  <div className="card-elevated space-y-5 p-6 sm:p-8">
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+                        Enquiry Options
+                      </p>
+                      <h2 className="mt-1 text-2xl font-bold text-ink">
+                        Get a Free Site Survey
+                      </h2>
+                      <p className="mt-2 text-sm text-body">
+                        Call, message on WhatsApp, or email our Coimbatore
+                        engineering team directly for quotations and site visits.
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap gap-3">
+                      <a
+                        href={siteConfig.phones[0].href}
+                        className="inline-flex h-12 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-surface transition hover:bg-primary-hover"
+                      >
+                        <Phone className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                        <span>Call {siteConfig.phones[0].short}</span>
+                      </a>
+                      <a
+                        href={buildWhatsAppUrl()}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-12 items-center gap-2 rounded-xl bg-whatsapp px-5 text-sm font-semibold text-ink transition hover:brightness-95"
+                      >
+                        <MessageCircle className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                        <span>WhatsApp</span>
+                      </a>
+                      <a
+                        href={siteConfig.emails[0].href}
+                        className="inline-flex h-12 items-center gap-2 rounded-xl border border-primary bg-surface px-5 text-sm font-semibold text-primary transition hover:bg-mist"
+                      >
+                        <Mail className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                        <span>Email Us</span>
+                      </a>
+                    </div>
                   </div>
                 }
               >
