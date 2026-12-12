@@ -1,0 +1,185 @@
+{
+  "hero-mill": {
+    "src": null,
+    "sourceLayer": "placeholder",
+    "width": 1280,
+    "height": 720,
+    "alt": "Textile spinning and weaving mill hall equipped with overhead direct fogging lines"
+  },
+  "nozzle-01": {
+    "src": null,
+    "sourceLayer": "placeholder",
+    "width": 800,
+    "height": 800,
+    "alt": "Fog nozzle"
+  },
+  "nozzle-02": {
+    "src": null,
+    "sourceLayer": "placeholder",
+    "width": 800,
+    "height": 800,
+    "alt": "Fog nozzle"
+  },
+  "nozzle-03": {
+    "src": null,
+    "sourceLayer": "placeholder",
+    "width": 800,
+    "height": 800,
+    "alt": "Fog nozzle"
+  },
+  "nozzle-04": {
+    "src": null,
+    "sourceLayer": "placeholder",
+    "width": 1000,
+    "height": 1000,
+    "alt": "Fog nozzle"
+  },
+  "nozzle-05": {
+    "src": null,
+    "sourceLayer": "placeholder",
+    "width": 1000,
+    "height": 1000,
+    "alt": "Fog nozzle"
+  },
+  "nozzle-06": {
+    "src": null,
+    "sourceLayer": "placeholder",
+    "width": 1000,
+    "height": 1000,
+    "alt": "Fog nozzle"
+  },
+  "pump-01": {
+    "src": "/images/real/pump-01.webp",
+    "sourceLayer": "real",
+    "width": 1000,
+    "height": 849,
+    "alt": "High-pressure pump unit"
+  },
+  "pump-02": {
+    "src": null,
+    "sourceLayer": "placeholder",
+    "width": 1000,
+    "height": 1000,
+    "alt": "High-pressure pump unit"
+  },
+  "controller-01": {
+    "src": null,
+    "sourceLayer": "placeholder",
+    "width": 1000,
+    "height": 1000,
+    "alt": "Automatic humidity controller panel"
+  },
+  "install-01": {
+    "src": null,
+    "sourceLayer": "placeholder",
+    "width": 1600,
+    "height": 1000,
+    "alt": "Overhead fogging lines inside a textile weaving department"
+  },
+  "install-02": {
+    "src": null,
+    "sourceLayer": "placeholder",
+    "width": 1600,
+    "height": 1000,
+    "alt": "Modified air-washer supply chamber fitted with ultra-fogging manifolds"
+  },
+  "install-03": {
+    "src": null,
+    "sourceLayer": "placeholder",
+    "width": 1600,
+    "height": 1000,
+    "alt": "Spinning department floor with ambient mist humidification"
+  },
+  "install-04": {
+    "src": null,
+    "sourceLayer": "placeholder",
+    "width": 1600,
+    "height": 1000,
+    "alt": "Modern textile production floor with overhead utility piping"
+  },
+  "install-05": {
+    "src": null,
+    "sourceLayer": "placeholder",
+    "width": 1600,
+    "height": 1000,
+    "alt": "Textile winding and yarn handling machinery line"
+  },
+  "install-06": {
+    "src": null,
+    "sourceLayer": "placeholder",
+    "width": 1600,
+    "height": 1000,
+    "alt": "Textile warehouse and bale storage bay with overhead fogging lines"
+  },
+  "install-07": {
+    "src": null,
+    "sourceLayer": "placeholder",
+    "width": 1600,
+    "height": 1000,
+    "alt": "Clamped stainless steel and copper high-pressure mist header lines"
+  },
+  "install-08": {
+    "src": null,
+    "sourceLayer": "placeholder",
+    "width": 1600,
+    "height": 1000,
+    "alt": "High-pressure pump skid paired with water filtration vessels"
+  },
+  "ro-domestic": {
+    "src": null,
+    "sourceLayer": "placeholder",
+    "width": 1000,
+    "height": 1000,
+    "alt": "Classic RO domestic water purifier"
+  },
+  "ro-250lph": {
+    "src": null,
+    "sourceLayer": "placeholder",
+    "width": 1000,
+    "height": 1000,
+    "alt": "Classic RO commercial water purification plant"
+  },
+  "ro-500lph": {
+    "src": null,
+    "sourceLayer": "placeholder",
+    "width": 1000,
+    "height": 1000,
+    "alt": "Classic RO commercial water purification plant"
+  },
+  "ro-1000lph": {
+    "src": null,
+    "sourceLayer": "placeholder",
+    "width": 1000,
+    "height": 1000,
+    "alt": "Classic RO industrial water purification plant"
+  },
+  "ro-2000lph": {
+    "src": null,
+    "sourceLayer": "placeholder",
+    "width": 1000,
+    "height": 1000,
+    "alt": "Classic RO industrial water purification plant"
+  },
+  "ro-plant-01": {
+    "src": "/images/real/ro-plant-01.webp",
+    "sourceLayer": "real",
+    "width": 1000,
+    "height": 918,
+    "alt": "Classic RO plant installation"
+  },
+  "ro-plant-02": {
+    "src": "/images/real/ro-plant-02.webp",
+    "sourceLayer": "real",
+    "width": 1000,
+    "height": 792,
+    "alt": "Classic RO plant installation"
+  },
+  "ro-plant-03": {
+    "src": "/images/real/ro-plant-03.webp",
+    "sourceLayer": "real",
+    "width": 1000,
+    "height": 724,
+    "alt": "Classic RO plant installation"
+  },
+  "__realNozzles": []
+}

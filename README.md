@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Classic Fogg Equipments (Durga Filter) — Website
 
-## Getting Started
+Static Next.js (App Router, TypeScript, Tailwind CSS) website for **Classic Fogg Equipments (Durga Filter)** in Coimbatore, Tamil Nadu — showcasing **HUMIFOGG Systems** and **Classic RO / Water Guard RO** plants.
 
-First, run the development server:
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build Static Export (`out/`)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npx tsc --noEmit
+npm run lint
+npm run build
+```
 
-## Learn More
+`npm run build` automatically runs:
+1. `prebuild`:
+   - `scripts/build-image-manifest.mjs` — resolves each image slot (`real/<id>.webp` → `stock/<id>.webp` → placeholder) into `src/data/image-manifest.json`.
+   - `scripts/check-placeholders.mjs` — ensures no `{{TODO` or `TODO:` strings exist in previously exported HTML.
+2. `next build` — produces the static export in `out/`.
+3. `scripts/postbuild-export.mjs` — flattens Next.js 16 segment `.txt` paths and runs `scripts/check-placeholders.mjs` on the newly generated `out/` HTML.
 
-To learn more about Next.js, take a look at the following resources:
+## How to Replace Stock Photos with Real Client Photos
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Prepare each photo as `.webp` under **250 KB** (`1600 px` wide for hero/installations, `1000 × 1000 px` for equipment/RO units).
+2. Drop the files into `public/images/real/` using the exact filenames listed in `public/images/real/README.md` (for example: `public/images/real/hero-mill.webp`, `public/images/real/nozzle-01.webp`).
+3. Run `npm run build`. `scripts/build-image-manifest.mjs` automatically prioritizes `public/images/real/` over `public/images/stock/` with zero component code changes.
+4. Stock photo attributions are tracked in `public/images/CREDITS.md`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Editing Content & Business Details
 
-## Deploy on Vercel
+- **Business Identity, Phones, Emails, Address, Hours, Map URL & Feature Flags:** `src/config/site.ts`
+  - Includes `features.showClients` (`false` by default until real client testimonials are approved).
+  - Unconfirmed `{{TODO}}` fields are automatically hidden from rendered pages and never shown to visitors.
+- **Humidification Pages, Specs & Comparisons:** `src/data/humidification.ts`
+- **Classic RO Models, Specs & RO vs UV Table:** `src/data/ro-plants.ts`
+- **Industries Served:** `src/data/industries.ts`
+- **Gallery Items & Captions:** `src/data/gallery.ts`
+- **FAQ Questions & Answers:** `src/data/faq.ts`
+- **Navigation & Footer Links:** `src/data/navigation.ts`
+- **Legal Pages:** `/terms`, `/privacy`, `/disclaimer`, `/warranty-service`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Contact Form Setup (Web3Forms)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Create a free access key at Web3Forms for your destination email.
+2. Copy `.env.example` to `.env.local` and set:
+   ```env
+   NEXT_PUBLIC_WEB3FORMS_KEY=your_web3forms_access_key
+   NEXT_PUBLIC_SITE_URL=https://classicfogg.in
+   ```
+3. Rebuild (`npm run build`) before deploying `out/`. Even without a key or offline, visitors are given pre-filled **Send on WhatsApp** and **Email us** fallbacks.
+
+## Deployment
+
+Upload or connect the generated `out/` folder (or repository with `npm run build` and publish directory `out`):
+
+- **Netlify:** Build command `npm run build`, Publish directory `out`
+- **Vercel:** Framework Preset `Next.js`
+- **Hostinger / cPanel:** Run `npm run build` locally and upload the contents of `out/` into `public_html/`

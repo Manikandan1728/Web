@@ -1,26 +1,132 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-primary: #0f766e;
+  --color-primary-hover: #115e59;
+  --color-accent: #14b8a6;
+  --color-mist: #f0fdfa;
+  --color-surface: #ffffff;
+  --color-subtle: #f8fafc;
+  --color-border: #e2e8f0;
+  --color-ink: #0f172a;
+  --color-body: #475569;
+  --color-brand-red: #c8102e;
+  --color-whatsapp: #25d366;
+  --color-error: #dc2626;
+  --color-success: #059669;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-accent: var(--color-accent);
+  --color-mist: var(--color-mist);
+  --color-surface: var(--color-surface);
+  --color-subtle: var(--color-subtle);
+  --color-border: var(--color-border);
+  --color-ink: var(--color-ink);
+  --color-body: var(--color-body);
+  --color-brand-red: var(--color-brand-red);
+  --color-whatsapp: var(--color-whatsapp);
+  --color-error: var(--color-error);
+  --color-success: var(--color-success);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-poppins), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-surface);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  color: var(--color-ink);
+}
+
+/* Visible accessible focus indicator */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Soft card elevation */
+.card-elevated {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card-elevated:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06), 0 14px 30px rgba(15, 23, 42, 0.08);
+}
+
+/* Subtle hero teal mist animation */
+@keyframes mistDriftOne {
+  0% {
+    transform: translate3d(-3%, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(3%, -2%, 0) scale(1.06);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(-3%, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+}
+
+@keyframes mistDriftTwo {
+  0% {
+    transform: translate3d(2%, 2%, 0) scale(1.04);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(2%, 2%, 0) scale(1.04);
+    opacity: 0.35;
+  }
+}
+
+.mist-layer-1 {
+  animation: mistDriftOne 18s ease-in-out infinite;
+}
+
+.mist-layer-2 {
+  animation: mistDriftTwo 24s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .mist-layer-1,
+  .mist-layer-2 {
+    animation: none;
+  }
+  .card-elevated,
+  .card-elevated:hover {
+    transition: none;
+    transform: none;
+  }
 }
