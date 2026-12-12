@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Clock, Menu, MessageCircle, Phone, X } from "lucide-react";
+import { Clock, MapPin, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { buildWhatsAppUrl, siteConfig } from "@/config/site";
 import { mainNavigation } from "@/data/navigation";
 import { BrandLogo } from "./BrandLogo";
@@ -98,12 +98,27 @@ export function SiteHeader() {
             : "border-b border-border/50 bg-surface/85 backdrop-blur-sm"
         }`}
       >
-        <div className="mx-auto flex max-w-[1200px] items-center justify-between px-4 py-1.5 sm:px-6 lg:px-8">
-          <p className="inline-flex items-center gap-1.5">
-            <Clock className="h-3.5 w-3.5 text-primary" strokeWidth={1.75} aria-hidden="true" />
-            <span>{siteConfig.hours.display}</span>
-          </p>
-          <div className="flex items-center gap-5">
+        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-1.5 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-4">
+            <p className="inline-flex items-center gap-1.5">
+              <Clock className="h-3.5 w-3.5 text-primary" strokeWidth={1.75} aria-hidden="true" />
+              <span>{siteConfig.hours.display}</span>
+            </p>
+            <span className="hidden text-border xl:inline" aria-hidden="true">
+              |
+            </span>
+            <p
+              title={siteConfig.address.full}
+              className="hidden items-center gap-1.5 xl:inline-flex"
+            >
+              <MapPin className="h-3.5 w-3.5 text-primary" strokeWidth={1.75} aria-hidden="true" />
+              <span>
+                {siteConfig.address.line1}, Peelamedu, {siteConfig.address.city} -{" "}
+                {siteConfig.address.postalCode}
+              </span>
+            </p>
+          </div>
+          <div className="flex shrink-0 items-center gap-5">
             {siteConfig.phones.map((phone) => (
               <a
                 key={phone.display}
