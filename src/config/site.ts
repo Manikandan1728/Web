@@ -68,10 +68,14 @@ export const siteConfig = {
       label: "Support & Enquiries",
     },
   ] satisfies EmailEntry[],
-  googleMapsEmbedUrl:
-    "https://maps.google.com/maps?q=No+39-B+Bharathy+Nagar+Vilankurichi+Road+Peelamedu+Coimbatore+641004&output=embed",
-  googleMapsDirectionsUrl:
-    "https://www.google.com/maps/search/?api=1&query=No+39-B+Bharathy+Nagar+Vilankurichi+Road+Peelamedu+Coimbatore+641004",
+  geo: {
+    latitude: 11.044608,
+    longitude: 77.012265,
+  },
+  mapEmbedUrl:
+    "https://maps.google.com/maps?q=11.044608,77.012265&z=17&output=embed",
+  mapDirectionsUrl:
+    "https://www.google.com/maps/dir/?api=1&destination=11.044608,77.012265",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://classicfogg.in",
   features: {
     showClients: false,
@@ -90,8 +94,6 @@ export const siteTodos = {
   proprietorName: "{{TODO: Proprietor name}}",
   installationsCount: "{{TODO: Number of installations}}",
   domainName: "{{TODO: Domain name (e.g., https://classicfogg.in)}}",
-  geoLatitude: "{{TODO: Latitude}}",
-  geoLongitude: "{{TODO: Longitude}}",
   socialLinks: {
     facebook: "{{TODO: Facebook URL}}",
     instagram: "{{TODO: Instagram URL}}",

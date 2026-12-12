@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { isConfiguredValue, siteConfig, siteTodos } from "@/config/site";
+import { siteConfig } from "@/config/site";
 import type { FaqItem } from "@/data/faq";
 
 interface PageSeoOptions {
@@ -82,19 +82,13 @@ export function buildLocalBusinessJsonLd() {
       addressCountry: "IN",
     },
     openingHours: siteConfig.hours.schemaOrg,
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: siteConfig.geo.latitude,
+      longitude: siteConfig.geo.longitude,
+    },
     areaServed: "Coimbatore, Tiruppur, Erode, Salem, Karur, Tamil Nadu, India",
   };
-
-  if (
-    isConfiguredValue(siteTodos.geoLatitude) &&
-    isConfiguredValue(siteTodos.geoLongitude)
-  ) {
-    payload.geo = {
-      "@type": "GeoCoordinates",
-      latitude: siteTodos.geoLatitude,
-      longitude: siteTodos.geoLongitude,
-    };
-  }
 
   return payload;
 }

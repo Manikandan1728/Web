@@ -189,7 +189,7 @@ export default function ContactPage() {
                 <p className="mt-1 text-sm text-body">{siteConfig.address.full}</p>
               </div>
               <a
-                href={siteConfig.googleMapsDirectionsUrl}
+                href={siteConfig.mapDirectionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex h-11 shrink-0 items-center gap-2 rounded-xl border border-primary bg-surface px-4 text-sm font-semibold text-primary transition hover:bg-mist"
@@ -201,7 +201,7 @@ export default function ContactPage() {
             <div className="mt-5 overflow-hidden rounded-2xl border border-border bg-subtle">
               <iframe
                 title="Classic Fogg & Aircool Systems Location Map"
-                src={siteConfig.googleMapsEmbedUrl}
+                src={siteConfig.mapEmbedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 className="h-80 w-full border-0"
