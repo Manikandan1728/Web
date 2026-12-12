@@ -19,47 +19,40 @@ npm run lint
 npm run build
 ```
 
-`npm run build` automatically runs:
-1. `prebuild`:
-   - `scripts/build-image-manifest.mjs` — resolves each image slot (`real/<id>.webp` → `stock/<id>.webp` → placeholder) into `src/data/image-manifest.json`.
-   - `scripts/check-placeholders.mjs` — ensures no `{{TODO` or `TODO:` strings exist in previously exported HTML.
-2. `next build` — produces the static export in `out/`.
-3. `scripts/postbuild-export.mjs` — flattens Next.js 16 segment `.txt` paths and runs `scripts/check-placeholders.mjs` on the newly generated `out/` HTML.
+To preview the static `out/` export locally over HTTP:
 
-## How to Replace Stock Photos with Real Client Photos
+```bash
+npx serve out
+```
 
-1. Prepare each photo as `.webp` under **250 KB** (`1600 px` wide for hero/installations, `1000 × 1000 px` for equipment/RO units).
-2. Drop the files into `public/images/real/` using the exact filenames listed in `public/images/real/README.md` (for example: `public/images/real/hero-mill.webp`, `public/images/real/nozzle-01.webp`).
-3. Run `npm run build`. `scripts/build-image-manifest.mjs` automatically prioritizes `public/images/real/` over `public/images/stock/` with zero component code changes.
-4. Stock photo attributions are tracked in `public/images/CREDITS.md`.
+`npm run build` runs:
+1. `prebuild`: `scripts/build-image-manifest.mjs` and `scripts/check-placeholders.mjs`.
+2. `next build`: compiles the static export into `out/`.
+3. `postbuild`: `scripts/postbuild-export.mjs` flattens segment paths and verifies zero `{{TODO` or `TODO:` strings appear in `out/**/*.html`.
 
-## Editing Content & Business Details
+## Routes
 
-- **Business Identity, Phones, Emails, Address, Hours, Map URL & Feature Flags:** `src/config/site.ts`
-  - Includes `features.showClients` (`false` by default until real client testimonials are approved).
-  - Unconfirmed `{{TODO}}` fields are automatically hidden from rendered pages and never shown to visitors.
-- **Humidification Pages, Specs & Comparisons:** `src/data/humidification.ts`
-- **Classic RO Models, Specs & RO vs UV Table:** `src/data/ro-plants.ts`
-- **Industries Served:** `src/data/industries.ts`
-- **Gallery Items & Captions:** `src/data/gallery.ts`
-- **FAQ Questions & Answers:** `src/data/faq.ts`
-- **Navigation & Footer Links:** `src/data/navigation.ts`
-- **Legal Pages:** `/terms`, `/privacy`, `/disclaimer`, `/warranty-service`
+- `/` — Home (overview, key savings, mill video, comparison, departments, 5 FAQs, CTA)
+- `/humidification/` — Direct Humidification, Plant Modification, Nozzles & Pumps, Automation, Savings Estimator
+- `/ro-plants/` — Classic RO / Water Guard RO (10–2,000 L/h), specifications, RO vs UV comparison
+- `/gallery/` — Filterable photo & video showcase with lightbox
+- `/contact/` — Enquiry form (Web3Forms + WhatsApp/Email fallback), contact cards, hours, map
+- `/legal/` — Terms & Conditions, Privacy Policy, Disclaimer, Warranty & Service Policy
 
-## Contact Form Setup (Web3Forms)
+## Adding Nozzle or Hero Photos (`public/images/real/`)
 
-1. Create a free access key at Web3Forms for your destination email.
-2. Copy `.env.example` to `.env.local` and set:
-   ```env
-   NEXT_PUBLIC_WEB3FORMS_KEY=your_web3forms_access_key
-   NEXT_PUBLIC_SITE_URL=https://classicfogg.in
-   ```
-3. Rebuild (`npm run build`) before deploying `out/`. Even without a key or offline, visitors are given pre-filled **Send on WhatsApp** and **Email us** fallbacks.
+- **Fog nozzles (automatic):** Place `.webp` files named `nozzle-*.webp` (e.g., `nozzle-01.webp`, `nozzle-02.webp`, `nozzle-03.webp`) inside `public/images/real/` and run `npm run build`.
+  - Gallery automatically shows them under the **Nozzles** filter (`Fog nozzle`).
+  - `/humidification/#nozzles-and-pumps` displays them alongside `pump-01.webp`.
+  - Home displays the Nozzle Showcase automatically once at least 3 `nozzle-*.webp` files are present.
+- **Hero photo (optional):** Add `public/images/real/hero-mill.webp`.
+
+## Configuration & Environment
+
+- Business details, phones, emails, hours, and `{{TODO}}` owner placeholders live in `src/config/site.ts` (unconfirmed placeholders are hidden automatically).
+- Content data files live in `src/data/` (`humidification.ts`, `ro-plants.ts`, `gallery.ts`, `faq.ts`, `navigation.ts`).
+- Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_WEB3FORMS_KEY` and `NEXT_PUBLIC_SITE_URL` before building for deployment.
 
 ## Deployment
 
-Upload or connect the generated `out/` folder (or repository with `npm run build` and publish directory `out`):
-
-- **Netlify:** Build command `npm run build`, Publish directory `out`
-- **Vercel:** Framework Preset `Next.js`
-- **Hostinger / cPanel:** Run `npm run build` locally and upload the contents of `out/` into `public_html/`
+Upload the contents of `out/` to Hostinger / cPanel `public_html/`, or connect the repository to Netlify (`npm run build`, publish `out`) or Vercel.
