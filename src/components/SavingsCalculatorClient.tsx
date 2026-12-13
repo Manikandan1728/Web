@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Calculator, Info, Zap } from "lucide-react";
+import { ArrowRight, Calculator, Info, RotateCcw, Zap } from "lucide-react";
 
 const formatInr = (value: number) =>
   new Intl.NumberFormat("en-IN", {
@@ -66,23 +66,41 @@ export function SavingsCalculatorClient() {
     return { annualKwh, currentAnnualCost, savedKwh, annualSavingInr };
   }, [validation, savingPercent]);
 
+  const handleReset = () => {
+    setLoadRaw("45");
+    setHoursRaw("22");
+    setDaysRaw("330");
+    setTariffRaw("7.5");
+    setSavingPercent(70);
+  };
+
   const prefillMessage = `Power Savings Estimate:\n- Connected load: ${validation.load.numeric} kW\n- Schedule: ${validation.hours.numeric} hrs/day, ${validation.days.numeric} days/year\n- Tariff: ₹${validation.tariff.numeric}/kWh\n- Saving assumed: ${savingPercent}%\n- Est. annual saving: ${formatInr(
     results.annualSavingInr
   )} (${formatNumber(results.savedKwh)} kWh/year)\n\nPlease schedule a free site survey.`;
 
   const contactHref = `/contact/?interest=${encodeURIComponent(
-    "Direct Humidification"
+    "Industrial Humidification"
   )}&message=${encodeURIComponent(prefillMessage)}`;
 
   return (
     <div className="grid gap-8 lg:grid-cols-12">
       {/* Left: Inputs */}
       <div className="card-elevated p-6 sm:p-7 lg:col-span-7">
-        <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-mist text-primary">
-            <Calculator className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-mist text-primary">
+              <Calculator className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+            </div>
+            <h3 className="text-xl font-bold text-ink">Power Savings Estimator</h3>
           </div>
-          <h3 className="text-xl font-bold text-ink">Power Savings Estimator</h3>
+          <button
+            type="button"
+            onClick={handleReset}
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-secondary hover:bg-mist hover:text-secondary"
+          >
+            <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+            <span>Reset</span>
+          </button>
         </div>
 
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -257,9 +275,11 @@ export function SavingsCalculatorClient() {
           </div>
 
           <div className="flex items-start gap-2 rounded-xl border border-border bg-surface p-3 text-xs leading-relaxed text-body">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" strokeWidth={1.75} aria-hidden="true" />
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-secondary" strokeWidth={1.75} aria-hidden="true" />
             <span>
-              Estimate only. Book a free site survey for exact figures.
+              Indicative calculation only. Actual savings depend on ambient
+              conditions, connected equipment, and maintenance — book a free
+              site survey for exact figures.
             </span>
           </div>
         </div>

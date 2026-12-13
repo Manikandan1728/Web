@@ -1,7 +1,8 @@
-import { createPageMetadata } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, createPageMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBand } from "@/components/CtaBand";
 import { GalleryClient } from "@/components/GalleryClient";
+import { JsonLd } from "@/components/JsonLd";
 
 export const metadata = createPageMetadata({
   title: "Gallery",
@@ -13,6 +14,12 @@ export const metadata = createPageMetadata({
 export default function GalleryPage() {
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", href: "/" },
+          { name: "Gallery", href: "/gallery/" },
+        ])}
+      />
       <section className="border-b border-border bg-mist py-14 lg:py-20">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ name: "Gallery", href: "/gallery/" }]} />
@@ -37,8 +44,10 @@ export default function GalleryPage() {
 
       <CtaBand
         eyebrow="Free Survey"
-        heading="Get a Free Site Survey"
+        heading="Looking for the Right Industrial Solution?"
         description="Book a site visit or request equipment pricing from our Coimbatore team."
+        primaryLabel="Request a Quote"
+        showWhatsapp
       />
     </>
   );

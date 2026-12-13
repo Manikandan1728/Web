@@ -4,6 +4,14 @@ import { siteConfig } from "@/config/site";
 import { footerQuickLinks } from "@/data/navigation";
 import { BrandLogo } from "./BrandLogo";
 
+const serviceLinks = [
+  { label: "Industrial Humidification", href: "/humidification/#direct-humidification" },
+  { label: "Plant Modification Retrofits", href: "/humidification/#plant-modification" },
+  { label: "Nozzles & High-Pressure Pumps", href: "/humidification/#nozzles-and-pumps" },
+  { label: "Automation & Controllers", href: "/humidification/#automation" },
+  { label: "Classic RO Plants (10–2,000 L/h)", href: "/ro-plants/" },
+];
+
 export function SiteFooter() {
   const currentYear = new Date().getFullYear();
 
@@ -11,13 +19,13 @@ export function SiteFooter() {
     <footer className="border-t border-border bg-subtle pb-24 text-body md:pb-16">
       <div className="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
-          {/* Logo Block, Hours & GSTIN */}
-          <div className="lg:col-span-5">
+          {/* Column 1: Company Identity, Hours & GSTIN */}
+          <div className="lg:col-span-4">
             <BrandLogo asLink={false} />
-            <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-primary">
+            <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-secondary">
               {siteConfig.tagline}
             </p>
-            <p className="mt-2 max-w-md text-sm leading-relaxed text-body">
+            <p className="mt-2 max-w-sm text-sm leading-relaxed text-body">
               {siteConfig.positioningLine}
             </p>
             <p className="mt-4 inline-flex items-start gap-2 text-xs text-body">
@@ -43,17 +51,17 @@ export function SiteFooter() {
             </p>
           </div>
 
-          {/* 5 Page Links */}
-          <div className="lg:col-span-3">
+          {/* Column 2: Navigation */}
+          <div className="lg:col-span-2">
             <h2 className="text-sm font-semibold uppercase tracking-wider text-ink">
-              Pages
+              Navigation
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               {footerQuickLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-body transition hover:text-primary hover:underline"
+                    className="text-body transition hover:text-secondary hover:underline"
                   >
                     {link.label}
                   </Link>
@@ -62,8 +70,27 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          {/* Contact */}
-          <div className="lg:col-span-4">
+          {/* Column 3: Services */}
+          <div className="lg:col-span-3">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-ink">
+              Solutions
+            </h2>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {serviceLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-body transition hover:text-secondary hover:underline"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Contact Information */}
+          <div className="lg:col-span-3">
             <h2 className="text-sm font-semibold uppercase tracking-wider text-ink">
               Contact Us
             </h2>
@@ -85,7 +112,7 @@ export function SiteFooter() {
                   />
                   <a
                     href={phone.href}
-                    className="font-semibold text-ink hover:text-primary hover:underline"
+                    className="font-semibold text-ink hover:text-secondary hover:underline"
                   >
                     {phone.display}
                   </a>
@@ -100,7 +127,7 @@ export function SiteFooter() {
                   />
                   <a
                     href={email.href}
-                    className="break-all hover:text-primary hover:underline"
+                    className="break-all hover:text-secondary hover:underline"
                   >
                     {email.address}
                   </a>
@@ -110,17 +137,25 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* Legal Link & Copyright Row */}
+        {/* Legal Links & Copyright Row */}
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 text-xs text-body sm:flex-row sm:items-center">
           <p>
             © {currentYear} {siteConfig.companyName}. All rights reserved.
           </p>
-          <Link
-            href="/legal/"
-            className="font-medium text-body hover:text-primary hover:underline"
-          >
-            Legal &amp; Policies (Terms · Privacy · Disclaimer · Warranty)
-          </Link>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-medium">
+            <Link href="/legal/#privacy" className="hover:text-secondary hover:underline">
+              Privacy Policy
+            </Link>
+            <Link href="/legal/#warranty-service" className="hover:text-secondary hover:underline">
+              Warranty &amp; Service
+            </Link>
+            <Link href="/legal/#terms" className="hover:text-secondary hover:underline">
+              Terms &amp; Conditions
+            </Link>
+            <Link href="/legal/#disclaimer" className="hover:text-secondary hover:underline">
+              Disclaimer
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

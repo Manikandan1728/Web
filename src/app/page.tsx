@@ -5,16 +5,17 @@ import {
   ClipboardList,
   Clock,
   Compass,
+  Cpu,
   Droplets,
   Factory,
   Gauge,
   Layers,
-  Leaf,
   MapPin,
   Package,
   Phone,
   Settings,
   ShieldCheck,
+  Sparkles,
   Wind,
   Wrench,
   XCircle,
@@ -47,7 +48,7 @@ import { WatchItWorkSection } from "@/components/WatchItWorkSection";
 export const metadata = createPageMetadata({
   title: `${siteConfig.companyName} | ${siteConfig.tagline}`,
   description:
-    "HUMIFOGG ultra-fogging humidification systems cutting textile mill power costs by up to 90%, plant modification retrofits, and Classic RO water purifiers in Coimbatore.",
+    "Industrial humidification, ultra-fogging systems, and Classic RO water purification plants engineered in Coimbatore by Classic Fogg & Aircool Systems.",
   path: "/",
 });
 
@@ -61,6 +62,90 @@ export default function HomePage() {
   const realVideos = getRealVideos();
   const fogVideo =
     realVideos.find((v) => v.id === "fogging-ceiling-mill") || realVideos[0];
+  const installVideo = realVideos.find(
+    (v) => v.id === "nozzle-line-installation-portrait"
+  );
+
+  const solutions = [
+    {
+      title: "Industrial Humidification",
+      badge: "Direct Fogging",
+      description:
+        "High-pressure overhead ultra-fogging nozzles maintaining mill humidity with up to 90% power savings.",
+      application: "Spinning, weaving, knitting, and packing halls",
+      href: "/humidification/#direct-humidification",
+      ctaLabel: "Explore Direct Humidification",
+      image: fogVideo?.poster || null,
+      alt: "Overhead fogging lines operating in a textile mill",
+      icon: Droplets,
+    },
+    {
+      title: "RO Water Treatment Plants",
+      badge: "Classic RO · 10–2,000 L/h",
+      description:
+        "Skid-mounted reverse osmosis systems reducing dissolved salts, hardness, bacteria, and viruses.",
+      application: "Factories, offices, hostels, canteens, and humidification feed water",
+      href: "/ro-plants/",
+      ctaLabel: "Explore Classic RO Plants",
+      image: realRoPhotos[2]?.src || realRoPhotos[0]?.src || null,
+      alt: realRoPhotos[2]?.alt || "Classic RO plant installation",
+      icon: ShieldCheck,
+    },
+    {
+      title: "Industrial Fogging",
+      badge: "Plant Modification",
+      description:
+        "Retrofit existing air-washer supply plants with ultra-fogging manifolds for up to 70% spray pump savings.",
+      application: "Existing textile air-washer supply chambers",
+      href: "/humidification/#plant-modification",
+      ctaLabel: "Explore Plant Modification",
+      image: installVideo?.poster || null,
+      alt: "Nozzle line installation inside a textile department",
+      icon: Sparkles,
+    },
+    {
+      title: "Nozzles & Pumps",
+      badge: "Core Hardware",
+      description:
+        "Fine-atomising fog nozzles and heavy-duty high-pressure pump skids engineered with pre-filtration.",
+      application: "High-pressure mill mist manifolds and zone distribution",
+      href: "/humidification/#nozzles-and-pumps",
+      ctaLabel: "Explore Nozzles & Pumps",
+      image: pumpImage.src,
+      alt: pumpImage.alt,
+      icon: Wrench,
+    },
+    {
+      title: "Automation & Controllers",
+      badge: "±1% RH Precision",
+      description:
+        "Automatic digital humidity sensing and zone switching to hold steady ambient conditions without waste.",
+      application: "Shift-wide automatic humidity and temperature control",
+      href: "/humidification/#automation",
+      ctaLabel: "Explore Automation Systems",
+      image: null,
+      alt: "",
+      icon: Cpu,
+    },
+  ];
+
+  const strengths = [
+    {
+      title: "Energy-Saving Engineering",
+      detail:
+        "Direct ultra-fogging systems eliminate heavy fan and air-washer pump loads, cutting humidification power by up to 90%.",
+    },
+    {
+      title: "Single-Source Complete Package",
+      detail:
+        "We handle site survey, nozzle layout design, high-pressure pumps, pre-treatment water filtration, automation, and service.",
+    },
+    {
+      title: "Built for Real Industrial Feed Water",
+      detail:
+        "Nozzle skids pair with dedicated water treatment and Classic RO plants to protect membranes and prevent nozzle scaling.",
+    },
+  ];
 
   return (
     <>
@@ -75,34 +160,36 @@ export default function HomePage() {
       />
       <JsonLd data={buildFaqJsonLd(faqItems)} />
 
-      {/* 1. Hero (Left text + Right rounded video poster card with Play button) */}
-      <section className="relative overflow-hidden border-b border-border bg-gradient-to-br from-surface via-surface to-mist pb-16 pt-[calc(var(--header-h)+24px)] lg:pb-24">
+      {/* 1. Industrial Hero */}
+      <section className="relative overflow-hidden border-b border-border bg-gradient-to-br from-surface via-surface to-mist py-14 lg:py-20">
         <div
           aria-hidden="true"
-          className="mist-layer-1 pointer-events-none absolute -left-24 top-8 h-72 w-72 rounded-full bg-accent/15 blur-3xl"
+          className="mist-layer-1 pointer-events-none absolute -left-24 top-8 h-72 w-72 rounded-full bg-secondary/10 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="mist-layer-2 pointer-events-none absolute -bottom-16 right-8 h-80 w-80 rounded-full bg-accent/20 blur-3xl"
+          className="mist-layer-2 pointer-events-none absolute -bottom-16 right-8 h-80 w-80 rounded-full bg-accent/15 blur-3xl"
         />
 
         <div className="relative mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary shadow-sm">
-                <Leaf className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-secondary shadow-sm">
+                <Droplets className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
                 <span>
-                  {siteConfig.humidificationBrand} · {siteConfig.tagline}
+                  {siteConfig.humidificationBrand} · {siteConfig.roBrand}
                 </span>
               </div>
 
-              <h1 className="mt-5 text-3xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">
-                Power-Saving Humidification for Textile Mills
+              <h1 className="mt-5 text-3xl font-bold leading-[1.15] tracking-tight text-ink sm:text-4xl lg:text-[46px]">
+                Engineering Smarter Humidification &amp; Water Purification
+                Solutions.
               </h1>
 
-              <p className="mt-4 text-lg leading-relaxed text-body">
-                HUMIFOGG ultra-fogging nozzles cut humidification power cost{" "}
-                <strong className="font-semibold text-primary">up to 90%</strong>.
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-body sm:text-lg">
+                Delivering reliable industrial humidification, advanced RO water
+                treatment and customized engineering solutions for modern
+                industries.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -110,22 +197,30 @@ export default function HomePage() {
                   href="/contact/"
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-surface transition hover:-translate-y-0.5 hover:bg-primary-hover active:translate-y-0 active:scale-[0.98]"
                 >
-                  <span>Get a Free Site Survey</span>
+                  <span>Request a Quote</span>
                   <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                 </Link>
 
                 <a
-                  href={siteConfig.phones[0].href}
+                  href="#solutions"
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-primary bg-surface px-5 text-sm font-semibold text-primary transition hover:bg-mist active:scale-[0.98]"
                 >
-                  <Phone className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                  <span>Call {siteConfig.phones[0].short}</span>
+                  <span>Explore Our Solutions</span>
                 </a>
               </div>
 
-              <p className="mt-6 text-xs font-medium text-body">
-                GSTIN registered | Coimbatore | Textile mills and RO plants
-              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-body">
+                <span>GSTIN: {siteConfig.gstin}</span>
+                <span aria-hidden="true">·</span>
+                <span>Peelamedu, Coimbatore</span>
+                <span aria-hidden="true">·</span>
+                <a
+                  href={siteConfig.phones[0].href}
+                  className="font-semibold text-primary hover:underline"
+                >
+                  {siteConfig.phones[0].display}
+                </a>
+              </div>
             </div>
 
             {fogVideo && (
@@ -141,16 +236,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. Key Numbers Band (thin dividers) */}
-      <section
-        aria-label="Key Energy Savings Highlights"
-        className="border-b border-border bg-mist py-12 lg:py-16"
-      >
+      {/* 2. Verified Key Claims Strip */}
+      <section className="border-b border-border bg-subtle py-12">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <div className="grid divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface shadow-sm sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
             {keyStats.map((stat) => (
               <div key={stat.label} className="p-6 sm:p-7">
-                <div className="font-heading text-3xl font-bold text-primary sm:text-4xl">
+                <div className="font-heading text-3xl font-bold text-secondary sm:text-4xl">
                   <AnimatedCounter
                     prefix={stat.prefix}
                     value={stat.value}
@@ -167,278 +259,183 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Services Bento Grid (2 Large + 2 Small Cards) */}
-      <section className="bg-surface py-16 lg:py-24">
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-          <MotionSection>
-            <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-              Solutions
-            </p>
-            <h2 className="mt-2 text-2xl font-bold text-ink sm:text-3xl">
-              Humidification &amp; RO Systems
-            </h2>
-          </MotionSection>
-
-          <div className="mt-10 grid gap-5 md:grid-cols-12">
-            {/* Large Card 1 */}
-            <MotionSection className="md:col-span-7">
-              <article className="card-elevated flex h-full flex-col justify-between bg-mist/40 p-7">
-                <div>
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-surface text-primary shadow-sm">
-                    <Droplets className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-5 text-xl font-bold text-ink sm:text-2xl">
-                    Direct Humidification Systems
-                  </h3>
-                  <p className="mt-2 text-base text-body">
-                    Ultra-fogging overhead nozzles saving up to 90% power with no
-                    plant room or air ducts.
-                  </p>
-                </div>
-                <div className="mt-6">
-                  <Link
-                    href="/humidification/#direct-humidification"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-                  >
-                    <span>Explore Direct Humidification</span>
-                    <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
-            </MotionSection>
-
-            {/* Large Card 2 */}
-            <MotionSection delay={0.05} className="md:col-span-5">
-              <article className="card-elevated flex h-full flex-col justify-between p-7">
-                <div>
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-mist text-primary">
-                    <ShieldCheck className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-5 text-xl font-bold text-ink sm:text-2xl">
-                    Classic RO Purifiers
-                  </h3>
-                  <p className="mt-2 text-base text-body">
-                    Classic RO plants from 10 to 2,000 L/h for safe drinking
-                    and low-TDS feed water.
-                  </p>
-                </div>
-                <div className="mt-6">
-                  <Link
-                    href="/ro-plants/"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-                  >
-                    <span>View RO Plants</span>
-                    <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
-            </MotionSection>
-
-            {/* Small Card 3 */}
-            <MotionSection delay={0.08} className="md:col-span-6">
-              <article className="card-elevated flex h-full flex-col justify-between p-6">
-                <div className="flex items-start gap-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-mist text-primary">
-                    <Wrench className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-ink">
-                      Plant Modification Retrofits
-                    </h3>
-                    <p className="mt-1 text-sm text-body">
-                      Upgrade supply chambers for up to 70% pump saving and lower
-                      fan load.
-                    </p>
-                  </div>
-                </div>
-                <div className="mt-4 pl-[60px]">
-                  <Link
-                    href="/humidification/#plant-modification"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-                  >
-                    <span>Explore Retrofits</span>
-                    <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
-            </MotionSection>
-
-            {/* Small Card 4 */}
-            <MotionSection delay={0.1} className="md:col-span-6">
-              <article className="card-elevated flex h-full flex-col justify-between p-6">
-                <div className="flex items-start gap-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-mist text-primary">
-                    <Gauge className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-ink">
-                      Nozzles, Pumps &amp; ±1% Control
-                    </h3>
-                    <p className="mt-1 text-sm text-body">
-                      High-pressure pump units, pre-filtration, and digital zone
-                      controllers.
-                    </p>
-                  </div>
-                </div>
-                <div className="mt-4 pl-[60px]">
-                  <Link
-                    href="/humidification/#nozzles-and-pumps"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-                  >
-                    <span>Explore Hardware</span>
-                    <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
-            </MotionSection>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Watch It Work (Main Player + 3-Video Thumbnail Switcher) */}
-      <section className="border-y border-border bg-subtle py-16 lg:py-24">
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-              HUMIFOGG Footage
-            </p>
-            <h2 className="mt-2 text-2xl font-bold text-ink sm:text-3xl">
-              Watch It Work
-            </h2>
-            <p className="mt-2 text-base text-body">
-              Fine mist from ceiling lines, zero wet floors, and steady hall
-              humidity.
-            </p>
-          </div>
-
-          <div className="mt-10">
-            <WatchItWorkSection videos={realVideos} />
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Classic RO Band (1 large + 2 small photos next to 3 benefits) */}
-      {realRoPhotos.length > 0 && (
-        <section className="bg-surface py-16 lg:py-24">
-          <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-            <div className="grid items-center gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-7">
-                <RoShowcaseGallery photos={realRoPhotos} />
-              </div>
-
-              <div className="lg:col-span-5">
-                <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-                  {siteConfig.roBrand}
-                </p>
-                <h2 className="mt-2 text-2xl font-bold text-ink sm:text-3xl">
-                  Classic RO Water Plants
-                </h2>
-                <p className="mt-3 text-base text-body">
-                  Classic RO purification units from 10 to 2,000 litres per
-                  hour.
-                </p>
-                <ul className="mt-5 space-y-3">
-                  {[
-                    "Removes dissolved salts, bacteria, and hardness",
-                    "No bleaching powder or chlorine added to purify water",
-                    "Safe drinking water and low-TDS fogging feed",
-                  ].map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2.5 text-sm font-medium text-ink"
-                    >
-                      <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-primary"
-                        strokeWidth={1.75}
-                        aria-hidden="true"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-7">
-                  <Link
-                    href="/ro-plants/"
-                    className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-surface transition hover:-translate-y-0.5 hover:bg-primary-hover active:translate-y-0 active:scale-[0.98]"
-                  >
-                    <span>View RO Plants</span>
-                    <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                  </Link>
-                </div>
-              </div>
+      {/* 3. Trust Strip (Verified Credentials Only) */}
+      <section
+        aria-label="Verified Business Details"
+        className="border-b border-border bg-surface py-8"
+      >
+        <div className="mx-auto grid max-w-[1200px] gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+          <div className="flex items-start gap-3 rounded-xl border border-border bg-mist/50 p-4">
+            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" strokeWidth={1.75} aria-hidden="true" />
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-secondary">
+                GSTIN Registered
+              </p>
+              <p className="mt-0.5 font-mono text-sm font-semibold text-ink tabular-nums">
+                {siteConfig.gstin}
+              </p>
             </div>
           </div>
-        </section>
-      )}
 
-      {/* 6. How It Works (Horizontal Timeline Desktop / Vertical Mobile) */}
-      <section className="border-y border-border bg-subtle py-16 lg:py-24">
+          <div className="flex items-start gap-3 rounded-xl border border-border bg-mist/50 p-4">
+            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" strokeWidth={1.75} aria-hidden="true" />
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-secondary">
+                Coimbatore Office
+              </p>
+              <p className="mt-0.5 text-xs font-medium text-ink">
+                {siteConfig.address.line1}, {siteConfig.address.line2},{" "}
+                {siteConfig.address.city} - {siteConfig.address.postalCode}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3 rounded-xl border border-border bg-mist/50 p-4">
+            <Phone className="mt-0.5 h-5 w-5 shrink-0 text-primary" strokeWidth={1.75} aria-hidden="true" />
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-secondary">
+                Direct Engineering Line
+              </p>
+              <a
+                href={siteConfig.phones[0].href}
+                className="mt-0.5 block text-sm font-semibold text-ink hover:text-secondary hover:underline"
+              >
+                {siteConfig.phones[0].display}
+              </a>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3 rounded-xl border border-border bg-mist/50 p-4">
+            <Clock className="mt-0.5 h-5 w-5 shrink-0 text-primary" strokeWidth={1.75} aria-hidden="true" />
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-secondary">
+                Working Hours
+              </p>
+              <p className="mt-0.5 text-xs font-medium text-ink">
+                {siteConfig.hours.display}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Solutions Section (5 Core Industrial Solutions) */}
+      <section id="solutions" className="bg-surface py-16 lg:py-24">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <MotionSection>
-            <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-              Process
+            <p className="text-xs font-semibold uppercase tracking-wider text-secondary">
+              Industrial Solutions
             </p>
             <h2 className="mt-2 text-2xl font-bold text-ink sm:text-3xl">
-              How It Works
+              Engineered Systems for Climate &amp; Water Control
             </h2>
+            <p className="mt-2 max-w-2xl text-base text-body">
+              Five specialized product groups covering textile humidification,
+              supply plant retrofits, and multi-capacity RO purification.
+            </p>
           </MotionSection>
 
-          <div className="relative mt-12">
-            {/* Desktop connecting line */}
-            <div
-              aria-hidden="true"
-              className="absolute left-10 right-10 top-6 hidden h-0.5 bg-border lg:block"
-            />
-            {/* Mobile vertical connecting line */}
-            <div
-              aria-hidden="true"
-              className="absolute bottom-6 left-6 top-6 w-0.5 bg-border lg:hidden"
-            />
-
-            <div className="grid gap-8 lg:grid-cols-4 lg:gap-6">
-              {howItWorksSteps.map((item, idx) => {
-                const Icon = stepIcons[idx] || Settings;
-                return (
-                  <MotionSection key={item.step} delay={idx * 0.05}>
-                    <div className="relative flex items-start gap-4 lg:flex-col lg:gap-4">
-                      <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-primary bg-surface font-heading text-sm font-bold text-primary shadow-sm">
-                        0{item.step}
-                      </div>
-                      <div className="card-elevated flex-1 p-5 lg:w-full">
-                        <Icon
-                          className="h-5 w-5 text-primary"
-                          strokeWidth={1.75}
-                          aria-hidden="true"
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {solutions.map((sol, idx) => {
+              const Icon = sol.icon;
+              return (
+                <MotionSection key={sol.title} delay={idx * 0.04}>
+                  <article className="card-elevated flex h-full flex-col overflow-hidden">
+                    {sol.image ? (
+                      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-subtle">
+                        <SafeImage
+                          src={sol.image}
+                          alt={sol.alt}
+                          width={848}
+                          height={530}
+                          className="h-full w-full object-cover"
                         />
-                        <h3 className="mt-3 text-base font-bold text-ink">
-                          {item.title}
+                        <span className="absolute left-3 top-3 rounded-lg bg-primary/90 px-2.5 py-1 text-[11px] font-semibold text-surface backdrop-blur-sm">
+                          {sol.badge}
+                        </span>
+                      </div>
+                    ) : (
+                      <div className="flex aspect-[16/10] w-full flex-col justify-between border-b border-border bg-gradient-to-br from-primary to-primary-hover p-6 text-surface">
+                        <span className="inline-flex w-fit rounded-lg bg-surface/15 px-2.5 py-1 text-[11px] font-semibold text-sky-200">
+                          {sol.badge}
+                        </span>
+                        <div className="flex items-center gap-3">
+                          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-surface/10 text-sky-200">
+                            <Icon className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
+                          </div>
+                          <div>
+                            <p className="text-xs font-semibold uppercase tracking-wider text-sky-200">
+                              Sensor Control
+                            </p>
+                            <p className="text-base font-bold text-surface">
+                              Automatic ±1% RH Panels
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="flex flex-1 flex-col justify-between p-6">
+                      <div>
+                        <h3 className="text-xl font-bold text-ink">
+                          {sol.title}
                         </h3>
-                        <p className="mt-1.5 text-sm text-body">
-                          {item.description}
+                        <p className="mt-2 text-sm leading-relaxed text-body">
+                          {sol.description}
+                        </p>
+                        <p className="mt-3 rounded-lg bg-mist px-3 py-2 text-xs text-ink">
+                          <strong className="font-semibold text-primary">
+                            Key application:
+                          </strong>{" "}
+                          {sol.application}
                         </p>
                       </div>
+
+                      <div className="mt-5 pt-2">
+                        <Link
+                          href={sol.href}
+                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-secondary hover:underline"
+                        >
+                          <span>{sol.ctaLabel}</span>
+                          <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                        </Link>
+                      </div>
                     </div>
-                  </MotionSection>
-                );
-              })}
-            </div>
+                  </article>
+                </MotionSection>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 7. Conventional vs HUMIFOGG (Two Side-by-Side Cards with Check & Cross Icons) */}
-      <section className="bg-surface py-16 lg:py-24">
+      {/* 5. Why Choose Us + Conventional vs HUMIFOGG */}
+      <section className="border-y border-border bg-subtle py-16 lg:py-24">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <MotionSection>
-            <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-              Comparison
+            <p className="text-xs font-semibold uppercase tracking-wider text-secondary">
+              Why Choose Us
             </p>
             <h2 className="mt-2 text-2xl font-bold text-ink sm:text-3xl">
-              Conventional Plant vs HUMIFOGG
+              Practical Engineering Built for Industrial Duty
             </h2>
           </MotionSection>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {strengths.map((s) => (
+              <div key={s.title} className="card-elevated p-6">
+                <CheckCircle2
+                  className="h-6 w-6 text-secondary"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <h3 className="mt-3 text-lg font-bold text-ink">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-body">{s.detail}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
             <div className="card-elevated p-7">
               <p className="text-xs font-semibold uppercase tracking-wider text-body">
                 Traditional Setup
@@ -467,8 +464,8 @@ export default function HomePage() {
               </ul>
             </div>
 
-            <div className="card-elevated border-primary/40 bg-mist/40 p-7">
-              <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+            <div className="card-elevated border-secondary/30 bg-mist/60 p-7">
+              <p className="text-xs font-semibold uppercase tracking-wider text-secondary">
                 Power-Saving System
               </p>
               <h3 className="mt-1 text-xl font-bold text-ink">
@@ -478,7 +475,7 @@ export default function HomePage() {
                 {comparisonRows.map((row) => (
                   <li key={row.feature} className="flex items-start gap-3 py-3.5">
                     <CheckCircle2
-                      className="mt-0.5 h-5 w-5 shrink-0 text-primary"
+                      className="mt-0.5 h-5 w-5 shrink-0 text-secondary"
                       strokeWidth={1.75}
                       aria-hidden="true"
                     />
@@ -498,10 +495,116 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. Where We Work (Icon Row) */}
+      {/* 6. Watch It Work (Video Switcher) */}
+      <section className="bg-surface py-16 lg:py-24">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-wider text-secondary">
+              HUMIFOGG Footage
+            </p>
+            <h2 className="mt-2 text-2xl font-bold text-ink sm:text-3xl">
+              Watch It Work
+            </h2>
+            <p className="mt-2 text-base text-body">
+              Fine mist from ceiling lines, zero wet floors, and steady hall
+              humidity.
+            </p>
+          </div>
+
+          <div className="mt-10">
+            <WatchItWorkSection videos={realVideos} />
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Project Showcase (Real RO Photos + Pump Assembly) */}
+      {realRoPhotos.length > 0 && (
+        <section className="border-y border-border bg-mist/60 py-16 lg:py-24">
+          <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+            <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-secondary">
+                  Equipment &amp; Installations
+                </p>
+                <h2 className="mt-2 text-2xl font-bold text-ink sm:text-3xl">
+                  Project Showcase
+                </h2>
+                <p className="mt-2 max-w-2xl text-base text-body">
+                  Real photographs of our Classic RO purification plants and
+                  high-pressure pump assemblies.
+                </p>
+              </div>
+              <Link
+                href="/gallery/"
+                className="inline-flex h-11 shrink-0 items-center gap-2 rounded-xl border border-primary bg-surface px-4 text-sm font-semibold text-primary hover:bg-mist"
+              >
+                <span>View Full Gallery</span>
+                <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              </Link>
+            </div>
+
+            <RoShowcaseGallery photos={realRoPhotos} />
+          </div>
+        </section>
+      )}
+
+      {/* 8. How It Works */}
+      <section className="bg-surface py-16 lg:py-24">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+          <MotionSection>
+            <p className="text-xs font-semibold uppercase tracking-wider text-secondary">
+              Execution Process
+            </p>
+            <h2 className="mt-2 text-2xl font-bold text-ink sm:text-3xl">
+              How It Works
+            </h2>
+          </MotionSection>
+
+          <div className="relative mt-12">
+            <div
+              aria-hidden="true"
+              className="absolute left-10 right-10 top-6 hidden h-0.5 bg-border lg:block"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute bottom-6 left-6 top-6 w-0.5 bg-border lg:hidden"
+            />
+
+            <div className="grid gap-8 lg:grid-cols-4 lg:gap-6">
+              {howItWorksSteps.map((item, idx) => {
+                const Icon = stepIcons[idx] || Settings;
+                return (
+                  <MotionSection key={item.step} delay={idx * 0.05}>
+                    <div className="relative flex items-start gap-4 lg:flex-col lg:gap-4">
+                      <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-primary bg-surface font-heading text-sm font-bold text-primary shadow-sm">
+                        0{item.step}
+                      </div>
+                      <div className="card-elevated flex-1 p-5 lg:w-full">
+                        <Icon
+                          className="h-5 w-5 text-secondary"
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
+                        <h3 className="mt-3 text-base font-bold text-ink">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1.5 text-sm text-body">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                  </MotionSection>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. Textile Mill Departments */}
       <section className="border-t border-border bg-subtle py-14 lg:py-16">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+          <p className="text-xs font-semibold uppercase tracking-wider text-secondary">
             Where We Work
           </p>
           <h2 className="mt-2 text-2xl font-bold text-ink sm:text-3xl">
@@ -527,70 +630,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9. Verified Trust Strip (GSTIN, Address, Phone, Hours) */}
-      <section
-        aria-label="Verified Business Details"
-        className="border-y border-border bg-mist py-10"
-      >
-        <div className="mx-auto grid max-w-[1200px] gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
-          <div className="flex items-start gap-3 rounded-2xl border border-border bg-surface p-4">
-            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" strokeWidth={1.75} aria-hidden="true" />
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-                GSTIN Registered
-              </p>
-              <p className="mt-0.5 font-mono text-sm font-semibold text-ink tabular-nums">
-                {siteConfig.gstin}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-3 rounded-2xl border border-border bg-surface p-4">
-            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" strokeWidth={1.75} aria-hidden="true" />
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-                Coimbatore Office
-              </p>
-              <p className="mt-0.5 text-xs font-medium text-ink">
-                {siteConfig.address.line1}, {siteConfig.address.line2},{" "}
-                {siteConfig.address.city} - {siteConfig.address.postalCode}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-3 rounded-2xl border border-border bg-surface p-4">
-            <Phone className="mt-0.5 h-5 w-5 shrink-0 text-primary" strokeWidth={1.75} aria-hidden="true" />
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-                Direct Line
-              </p>
-              <a
-                href={siteConfig.phones[0].href}
-                className="mt-0.5 block text-sm font-semibold text-ink hover:text-primary hover:underline"
-              >
-                {siteConfig.phones[0].display}
-              </a>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-3 rounded-2xl border border-border bg-surface p-4">
-            <Clock className="mt-0.5 h-5 w-5 shrink-0 text-primary" strokeWidth={1.75} aria-hidden="true" />
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-                Working Hours
-              </p>
-              <p className="mt-0.5 text-xs font-medium text-ink">
-                {siteConfig.hours.display}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 10. 5 FAQs */}
-      <section className="bg-surface py-16 lg:py-24">
+      {/* 10. FAQs */}
+      <section className="border-t border-border bg-surface py-16 lg:py-24">
         <div className="mx-auto max-w-[920px] px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+          <p className="text-xs font-semibold uppercase tracking-wider text-secondary">
             FAQ
           </p>
           <h2 className="mt-2 text-2xl font-bold text-ink sm:text-3xl">
@@ -602,11 +645,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 11. Automatic Nozzle Showcase (hidden until >= 3 real/nozzle-*.webp exist) */}
+      {/* Automatic Nozzle Showcase (hidden until >= 3 real/nozzle-*.webp exist) */}
       {realNozzles.length >= 3 && (
         <section className="border-t border-border bg-subtle py-16 lg:py-20">
           <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-            <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+            <p className="text-xs font-semibold uppercase tracking-wider text-secondary">
               Nozzles
             </p>
             <h2 className="mt-2 text-2xl font-bold text-ink sm:text-3xl">
@@ -634,11 +677,13 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* 12. CTA Band */}
+      {/* 11. Final CTA Band */}
       <CtaBand
         eyebrow="Next Step"
-        heading="Get a Free Site Survey"
-        description="Contact our Coimbatore engineering team for sizing, power savings, and a quotation."
+        heading="Looking for the Right Industrial Solution?"
+        description="Contact our Coimbatore engineering team for humidification surveys, retrofit sizing, or RO quotations."
+        primaryLabel="Request a Quote"
+        showWhatsapp
       />
     </>
   );

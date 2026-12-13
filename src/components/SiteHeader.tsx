@@ -15,8 +15,6 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
 
-  const isHome = pathname === "/" || pathname === "";
-
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
@@ -35,7 +33,6 @@ export function SiteHeader() {
     };
   }, [pathname]);
 
-  // Keep --header-h exact at every viewport width
   useEffect(() => {
     const el = headerRef.current;
     if (!el) return;
@@ -70,16 +67,9 @@ export function SiteHeader() {
     return pathname?.startsWith(href);
   };
 
-  // Home may sit transparently over the hero at scroll 0; all inner pages keep a solid sticky white header in flow.
-  const headerClassName = isHome
-    ? `fixed inset-x-0 top-0 z-40 transition-colors duration-200 ${
-        scrolled || mobileOpen
-          ? "border-b border-border bg-surface/95 shadow-sm backdrop-blur"
-          : "border-b border-transparent bg-transparent"
-      }`
-    : `sticky top-0 z-40 border-b border-border bg-surface transition-shadow duration-200 ${
-        scrolled ? "shadow-sm" : ""
-      }`;
+  const headerClassName = `sticky top-0 z-40 border-b border-border bg-surface transition-shadow duration-200 ${
+    scrolled ? "shadow-sm" : ""
+  }`;
 
   return (
     <header ref={headerRef} className={headerClassName}>
@@ -90,28 +80,22 @@ export function SiteHeader() {
         Skip to main content
       </a>
 
-      {/* Slim Top Bar (Desktop / Tablet md+) */}
-      <div
-        className={`hidden text-xs text-body transition-colors md:block ${
-          !isHome || scrolled || mobileOpen
-            ? "border-b border-border bg-surface"
-            : "border-b border-border/50 bg-surface/85 backdrop-blur-sm"
-        }`}
-      >
+      {/* Slim Industrial Top Bar (md+) */}
+      <div className="hidden border-b border-border bg-primary text-xs text-surface/90 md:block">
         <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-1.5 sm:px-6 lg:px-8">
           <div className="flex items-center gap-4">
             <p className="inline-flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 text-primary" strokeWidth={1.75} aria-hidden="true" />
+              <Clock className="h-3.5 w-3.5 text-sky-300" strokeWidth={1.75} aria-hidden="true" />
               <span>{siteConfig.hours.display}</span>
             </p>
-            <span className="hidden text-border xl:inline" aria-hidden="true">
+            <span className="hidden text-surface/30 xl:inline" aria-hidden="true">
               |
             </span>
             <p
               title={siteConfig.address.full}
               className="hidden items-center gap-1.5 xl:inline-flex"
             >
-              <MapPin className="h-3.5 w-3.5 text-primary" strokeWidth={1.75} aria-hidden="true" />
+              <MapPin className="h-3.5 w-3.5 text-sky-300" strokeWidth={1.75} aria-hidden="true" />
               <span>
                 {siteConfig.address.line1}, Peelamedu, {siteConfig.address.city} -{" "}
                 {siteConfig.address.postalCode}
@@ -123,9 +107,9 @@ export function SiteHeader() {
               <a
                 key={phone.display}
                 href={phone.href}
-                className="inline-flex items-center gap-1.5 font-medium text-ink transition hover:text-primary"
+                className="inline-flex items-center gap-1.5 font-semibold text-surface transition hover:text-sky-200"
               >
-                <Phone className="h-3.5 w-3.5 text-primary" strokeWidth={1.75} aria-hidden="true" />
+                <Phone className="h-3.5 w-3.5 text-sky-300" strokeWidth={1.75} aria-hidden="true" />
                 <span>{phone.display}</span>
               </a>
             ))}
@@ -138,17 +122,17 @@ export function SiteHeader() {
         <BrandLogo />
 
         {/* Flat Desktop Nav (single row >= 1024px) */}
-        <nav aria-label="Primary Navigation" className="hidden items-center gap-1 xl:gap-2 lg:flex">
+        <nav aria-label="Primary Navigation" className="hidden items-center gap-1 lg:flex xl:gap-2">
           {mainNavigation.map((item) => {
             const active = isActive(item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative whitespace-nowrap px-2.5 py-2 text-sm font-medium transition xl:px-3.5 ${
+                className={`relative whitespace-nowrap px-2.5 py-2 text-sm font-semibold transition xl:px-3.5 ${
                   active
-                    ? "text-primary after:absolute after:inset-x-2.5 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-primary xl:after:inset-x-3.5"
-                    : "text-ink hover:text-primary"
+                    ? "text-secondary after:absolute after:inset-x-2.5 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-secondary xl:after:inset-x-3.5"
+                    : "text-ink hover:text-secondary"
                 }`}
               >
                 {item.label}
@@ -161,9 +145,9 @@ export function SiteHeader() {
         <div className="flex shrink-0 items-center gap-3">
           <Link
             href="/contact/"
-            className="hidden h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-xl bg-primary px-4 text-sm font-semibold text-surface transition hover:-translate-y-0.5 hover:bg-primary-hover active:translate-y-0 lg:inline-flex xl:h-12 xl:px-5"
+            className="hidden h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-xl bg-primary px-4 text-sm font-semibold text-surface transition hover:-translate-y-0.5 hover:bg-primary-hover active:translate-y-0 lg:inline-flex xl:px-5"
           >
-            Get a Free Quote
+            Request a Quote
           </Link>
 
           <button
@@ -184,13 +168,10 @@ export function SiteHeader() {
       </div>
 
       {/* Scroll Progress Bar */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none h-[2.5px] w-full bg-transparent"
-      >
+      <div aria-hidden="true" className="pointer-events-none h-[2.5px] w-full bg-transparent">
         <div
           style={{ width: `${scrollProgress}%` }}
-          className="h-full bg-accent transition-[width] duration-75"
+          className="h-full bg-secondary transition-[width] duration-75"
         />
       </div>
 
@@ -211,7 +192,7 @@ export function SiteHeader() {
                 onClick={() => setMobileOpen(false)}
                 className={`flex min-h-[44px] items-center rounded-xl px-3 py-2 text-base font-medium ${
                   isActive(item.href)
-                    ? "bg-mist font-semibold text-primary"
+                    ? "bg-mist font-semibold text-secondary"
                     : "text-ink hover:bg-subtle"
                 }`}
               >
@@ -225,7 +206,7 @@ export function SiteHeader() {
                 onClick={() => setMobileOpen(false)}
                 className="flex h-12 w-full items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-surface hover:bg-primary-hover"
               >
-                Get a Free Quote
+                Request a Quote
               </Link>
               <div className="grid grid-cols-2 gap-3">
                 <a

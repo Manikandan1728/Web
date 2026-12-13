@@ -10,16 +10,18 @@ interface CtaBandProps {
   primaryHref?: string;
   showCalculator?: boolean;
   showWhatsapp?: boolean;
+  whatsappMessage?: string;
 }
 
 export function CtaBand({
   eyebrow = "READY TO SAVE POWER",
-  heading = "Get a Free Site Survey",
-  description = "Schedule an engineering survey or estimate annual electricity savings for your textile mill.",
-  primaryLabel = "Get a Free Site Survey",
+  heading = "Looking for the Right Industrial Solution?",
+  description = "Schedule an engineering survey or request a tailored quotation from our Coimbatore team.",
+  primaryLabel = "Request a Quote",
   primaryHref = "/contact/",
   showCalculator = false,
   showWhatsapp = false,
+  whatsappMessage,
 }: CtaBandProps) {
   return (
     <section className="border-t border-border bg-mist py-16 lg:py-24">
@@ -62,13 +64,15 @@ export function CtaBand({
           )}
           {showWhatsapp && (
             <a
-              href={buildWhatsAppUrl("Hi, I need details about an RO plant")}
+              href={buildWhatsAppUrl(
+                whatsappMessage || "Hi, I would like to discuss an industrial humidification or RO solution."
+              )}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-whatsapp px-5 text-sm font-semibold text-ink transition hover:brightness-95"
             >
               <MessageCircle className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
-              <span>WhatsApp</span>
+              <span>WhatsApp Us</span>
             </a>
           )}
         </div>

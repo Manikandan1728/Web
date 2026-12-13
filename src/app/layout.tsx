@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Poppins } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import { buildLocalBusinessJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
@@ -14,11 +14,11 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-const poppins = Poppins({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["600", "700"],
   display: "swap",
-  variable: "--font-poppins",
+  variable: "--font-jakarta",
 });
 
 export const metadata: Metadata = {
@@ -45,7 +45,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${poppins.variable} h-full antialiased`}
+      className={`${inter.variable} ${jakarta.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-surface text-body">
         <JsonLd data={buildLocalBusinessJsonLd()} />

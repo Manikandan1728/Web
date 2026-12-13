@@ -9,10 +9,11 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { buildWhatsAppUrl, siteConfig } from "@/config/site";
-import { createPageMetadata } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, createPageMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ContactFormClient } from "@/components/ContactFormClient";
 import { CopyButton } from "@/components/CopyButton";
+import { JsonLd } from "@/components/JsonLd";
 
 export const metadata = createPageMetadata({
   title: "Contact Us",
@@ -24,6 +25,12 @@ export const metadata = createPageMetadata({
 export default function ContactPage() {
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", href: "/" },
+          { name: "Contact", href: "/contact/" },
+        ])}
+      />
       <section className="border-b border-border bg-mist py-14 lg:py-20">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ name: "Contact", href: "/contact/" }]} />

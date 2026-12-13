@@ -16,11 +16,12 @@ import {
 import { buildWhatsAppUrl, siteConfig } from "@/config/site";
 
 const interestOptions = [
-  "Direct Humidification",
-  "Plant Modification",
+  "Industrial Humidification",
+  "Plant Modification Retrofit",
   "Fog Nozzles & Pumps",
-  "RO Plant",
-  "Service & AMC",
+  "Automation & Controllers",
+  "RO Water Treatment Plant",
+  "Service & Maintenance",
   "Other",
 ] as const;
 
@@ -28,14 +29,23 @@ type FieldKey = "name" | "phone" | "email" | "message" | "consent";
 type FieldErrors = Partial<Record<FieldKey, string>>;
 
 function normalizeInterest(raw: string | null): string {
-  if (!raw) return "Direct Humidification";
+  if (!raw) return "Industrial Humidification";
   const lower = raw.toLowerCase();
-  if (lower.includes("modification")) return "Plant Modification";
-  if (lower.includes("nozzle") || lower.includes("pump")) return "Fog Nozzles & Pumps";
-  if (lower.includes("ro")) return "RO Plant";
-  if (lower.includes("service") || lower.includes("amc")) return "Service & AMC";
+  if (lower.includes("modification") || lower.includes("retrofit")) {
+    return "Plant Modification Retrofit";
+  }
+  if (lower.includes("nozzle") || lower.includes("pump")) {
+    return "Fog Nozzles & Pumps";
+  }
+  if (lower.includes("auto") || lower.includes("controller")) {
+    return "Automation & Controllers";
+  }
+  if (lower.includes("ro")) return "RO Water Treatment Plant";
+  if (lower.includes("service") || lower.includes("amc") || lower.includes("maint")) {
+    return "Service & Maintenance";
+  }
   if (lower.includes("other")) return "Other";
-  return "Direct Humidification";
+  return "Industrial Humidification";
 }
 
 function isValidIndianMobile(raw: string): boolean {
@@ -52,6 +62,7 @@ export function ContactFormClient() {
   const hasWeb3FormsKey = Boolean(web3formsKey);
 
   const [name, setName] = useState("");
+  const [company, setCompany] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [interest, setInterest] = useState<string>(() =>
@@ -131,9 +142,10 @@ export function ContactFormClient() {
     [
       `Hello ${siteConfig.companyName},`,
       `Name: ${name.trim() || "Not provided"}`,
+      company.trim() ? `Company: ${company.trim()}` : "",
       `Phone: ${phone.trim() || "Not provided"}`,
       email.trim() ? `Email: ${email.trim()}` : "",
-      `Interest: ${interest}`,
+      `Service required: ${interest}`,
       `Message: ${message.trim() || "Please contact me regarding a free site survey / quote."}`,
     ]
       .filter(Boolean)
@@ -202,6 +214,7 @@ export function ContactFormClient() {
           subject: `Website Enquiry: ${interest} — ${name.trim()}`,
           from_name: `${siteConfig.companyName} Website`,
           name: name.trim(),
+          company: company.trim(),
           phone: phone.trim(),
           email: email.trim(),
           interest,
@@ -216,6 +229,7 @@ export function ContactFormClient() {
       if (response.ok && data.success) {
         setStatus("success");
         setName("");
+        setCompany("");
         setPhone("");
         setEmail("");
         setMessage("");
@@ -403,7 +417,7 @@ export function ContactFormClient() {
 
         <div>
           <label htmlFor="contact-interest" className="block text-sm font-semibold text-ink">
-            Interested In
+            Service Required
           </label>
           <select
             id="contact-interest"
@@ -417,6 +431,20 @@ export function ContactFormClient() {
               </option>
             ))}
           </select>
+        </div>
+
+        <div className="sm:col-span-2">
+          <label htmlFor="contact-company" className="block text-sm font-semibold text-ink">
+            Company / Mill Name
+          </label>
+          <input
+            id="contact-company"
+            type="text"
+            value={company}
+            onChange={(e) => setCompany(e.target.value)}
+            placeholder="e.g., Sri Murugan Spinning Mills (optional)"
+            className="mt-1.5 h-12 w-full rounded-xl border border-border bg-surface px-4 text-sm text-ink"
+          />
         </div>
 
         <div className="sm:col-span-2">
